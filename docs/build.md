@@ -23,6 +23,27 @@ The optimized ARM32 build with blocking Android analysis passes and produces a
 payload checks and the current emulator/TV verification status. Play AAB
 packaging and release signing are separate work.
 
+## Android 11 / API 30 floor for this fork
+
+The upstream Rhenium 0.1.1 APK declares API 29. Chromium 155's Android
+configuration defaults to API 29, and the engine supports that baseline; this
+fork's intended minimum is deliberately raised to API 30 (Android 11). Do not
+change only the manifest or claim compliance from the upstream APK.
+
+For new builds, set both the Java/manifest minimum and the native NDK API to 30
+in GN. Apply these arguments to Debug, Static and Release builds:
+
+```text
+default_min_sdk_version = 30
+android_ndk_api_level = 30
+```
+
+After building, verify the final merged APK manifest reports minSdkVersion 30,
+inspect the generated GN arguments to confirm both values, and install/run on an
+API 30 emulator/device. Record native library ABI and Android ELF API metadata
+where available. Existing API 29 APKs and historical build evidence remain
+unchanged and must not be relabelled as API 30 builds.
+
 ## Enter the environment
 
 From the project directory:
