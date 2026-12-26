@@ -96,7 +96,7 @@ The source pins inspected for this baseline are:
 From the external `src/brave` directory:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on
+SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
 Use a release build for performance evidence:
@@ -191,7 +191,7 @@ The source includes cursor correction `937ac535839aa74f2cfbf6fc554f53822ca65faf`
 # Inside the resource-limited Nix/systemd service, in workspace/src/brave:
 SISO_LIMITS=local=4 pnpm run build Static \
   --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=symbol_level:0 --gn=debuggable_apks:false
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
 Use `debuggable_apks=false` for physical-TV testing. The initial ARM builds below omitted that setting; their APK installed but repeatedly froze during browser startup. The [current non-debuggable artifact](tv-prototype.md#non-debuggable-chromecast-artifact) passes the initial launch and physical-remote checks. It keeps development signing and the test package, so it is not the production release.
