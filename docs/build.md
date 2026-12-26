@@ -25,10 +25,10 @@ packaging and release signing are separate work.
 
 ## Android 11 / API 30 floor for this fork
 
-The upstream Rhenium 0.1.1 APK declares API 29. Chromium 155's Android
-configuration defaults to API 29, and the engine supports that baseline; this
-fork's intended minimum is deliberately raised to API 30 (Android 11). Do not
-change only the manifest or claim compliance from the upstream APK.
+The upstream Rhenium 0.1.1 APK declares API 29. This fork's intended minimum is
+deliberately raised to API 30 (Android 11). Confirm the exact pinned Chromium
+GN configuration and NDK inputs during the next builder run; do not change only
+the manifest or claim compliance from the upstream APK.
 
 For new builds, set both the Java/manifest minimum and the native NDK API to 30
 in GN. Apply these arguments to Debug, Static and Release builds:
