@@ -6,11 +6,19 @@ import re
 import subprocess
 import time
 from pathlib import Path
+from typing import TypedDict
 
 PACKAGE = 'com.nitesh.rhenium'
 
 
-def main():
+class Capture(TypedDict):
+    time: float
+    top: str
+    recording: list[str]
+    foreground: list[str]
+
+
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('serial')
     parser.add_argument('evidence', type=Path)
@@ -18,11 +26,11 @@ def main():
     args = parser.parse_args()
     args.evidence.mkdir(parents=True, exist_ok=True)
 
-    def shell(*command):
+    def shell(*command: str) -> str:
         return subprocess.check_output(
             [args.adb, '-s', args.serial, 'shell', *command], text=True, timeout=20)
 
-    def capture():
+    def capture() -> Capture:
         activities = shell('dumpsys', 'activity', 'activities')
         services = shell('dumpsys', 'activity', 'services', PACKAGE)
         audio = shell('dumpsys', 'audio')
