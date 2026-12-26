@@ -9,11 +9,11 @@ from pathlib import Path
 
 PAGE = Path(__file__).with_name('index.html').read_bytes()
 SIZE = 12 * 1024 * 1024
-CHUNK = b'Rhenium synthetic review download.\n' * 2048
+CHUNK = b'Rhenium synthetic review download.\\n' * 2048
 LOCK = threading.Lock()
 
 
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('evidence', type=Path)
     parser.add_argument('--port', type=int, default=18094)
@@ -21,12 +21,12 @@ def main():
     tone = (args.evidence / 'review-tone.mp3').read_bytes()
     assert tone and SIZE % 65536 == 0
 
-    def log(value):
+    def log(value: dict[str, object]) -> None:
         with LOCK, (args.evidence / 'server-events.jsonl').open('a') as output:
-            output.write(json.dumps({'serverTime': time.time(), **value}) + '\n')
+            output.write(json.dumps({'serverTime': time.time(), **value}) + '\\n')
 
     class Handler(BaseHTTPRequestHandler):
-        def do_POST(self):
+        def do_POST(self) -> None:
             length = int(self.headers.get('Content-Length', '0'))
             if self.path != '/event' or not 0 < length <= 4096:
                 self.send_error(400)
@@ -42,7 +42,7 @@ def main():
             self.send_response(204)
             self.end_headers()
 
-        def do_GET(self):
+        def do_GET(self) -> None:
             if self.path in ('/', '/handoff', '/download', '/media', '/microphone'):
                 self.send_response(200)
                 self.send_header('Content-Type', 'text/html; charset=utf-8')
@@ -81,7 +81,7 @@ def main():
             except (BrokenPipeError, ConnectionResetError):
                 log({'event': 'download-disconnected', 'bytes': sent})
 
-        def log_message(self, *_):
+        def log_message(self, format: str, *args: object) -> None:
             pass
 
     print(f'Review fixture: http://127.0.0.1:{args.port}', flush=True)
