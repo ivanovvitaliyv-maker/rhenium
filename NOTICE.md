@@ -13,10 +13,10 @@ Copyright and license notices supplied with individual files remain applicable.
 ## Browser source and dependencies
 
 - **Brave Core:** the browser source is maintained in
-  [smolcars/brave-tv-core](https://github.com/ivanovvitaliyv-maker/brave-tv-core), checked out
+  [ivanovvitaliyv-maker/brave-tv-core](https://github.com/ivanovvitaliyv-maker/brave-tv-core), checked out
   here as the `brave/` submodule. Brave-derived source and modifications retain
   their MPL 2.0 terms and contributor notices. See the
-  [source license](https://github.com/smolcars/brave-tv-core/blob/master/LICENSE).
+  [source license](https://github.com/ivanovvitaliyv-maker/brave-tv-core/blob/master/LICENSE).
 - **Chromium:** retains its
   [BSD-style license](https://chromium.googlesource.com/chromium/src/+/main/LICENSE)
   and third-party notices. Its dependency licenses are not replaced by this
