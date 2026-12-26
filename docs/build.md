@@ -38,6 +38,15 @@ default_min_sdk_version = 30
 android_ndk_api_level = 30
 ```
 
+For the optimized ARM32 candidate, include the same floor explicitly:
+
+```sh
+SISO_LIMITS=local=4 pnpm run build Static \\
+  --target_os=android --target_arch=arm --target_android_output_format=apk \\
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 \\
+  --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+```
+
 After building, verify the final merged APK manifest reports minSdkVersion 30,
 inspect the generated GN arguments to confirm both values, and install/run on an
 API 30 emulator/device. Record native library ABI and Android ELF API metadata
@@ -102,7 +111,7 @@ SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 -
 Use a release build for performance evidence:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on
+SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
 The Debug command completed native/Java compilation and APK packaging. Use `SISO_LIMITS=local=4` to limit local execution on this 30 GiB builder. **The pinned Brave wrapper consumes `--ninja=j:N` but applies its Siso job limit only when remote execution is enabled** (`build/commands/lib/config.ts`, options parsing and `useRemoteExec` environment block). Our original `--ninja=j:8` therefore did not enforce eight local jobs. The current output directory is `src/out/android_Debug`; do not assume the architecture is part of that default directory name. The release command has not run. Use the exact prerequisite guidance for the pinned release in [Brave's Android build documentation](https://github.com/brave/brave-browser/wiki/Android-Development-Environment).
@@ -191,7 +200,7 @@ The source includes cursor correction `937ac535839aa74f2cfbf6fc554f53822ca65faf`
 # Inside the resource-limited Nix/systemd service, in workspace/src/brave:
 SISO_LIMITS=local=4 pnpm run build Static \
   --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+  --gn=android_static_analysis:on --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
 Use `debuggable_apks=false` for physical-TV testing. The initial ARM builds below omitted that setting; their APK installed but repeatedly froze during browser startup. The [current non-debuggable artifact](tv-prototype.md#non-debuggable-chromecast-artifact) passes the initial launch and physical-remote checks. It keeps development signing and the test package, so it is not the production release.
