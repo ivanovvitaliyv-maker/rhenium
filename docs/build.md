@@ -146,6 +146,7 @@ systemd-run --user --unit=brave-tv-baseline-j4 --service-type=exec \
     command time -v -o "$TV_BUILD_LOG.time" pnpm run build Debug \
       --target_os=android --target_arch=x64 --target_android_output_format=apk \
       --gn=android_static_analysis:on \
+      --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
       > "$TV_BUILD_LOG.log" 2>&1
   '
 systemctl --user show brave-tv-baseline-j4.service \
