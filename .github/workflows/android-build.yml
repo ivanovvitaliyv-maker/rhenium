@@ -40,6 +40,8 @@ jobs:
         run: |
           set -euo pipefail
           BRAVE_WORKSPACE="${BRAVE_WORKSPACE:-$HOME/.cache/brave-tv/workspace}"
+          NIX_BIN="$(command -v nix)"
+          test -n "$NIX_BIN"
           BUILD_OUTPUT="$RUNNER_TEMP/brave-tv-build"
           BUILD_LOG="$BUILD_OUTPUT/build.log"
           UNIT="rhenium-android-${GITHUB_RUN_ID}"
