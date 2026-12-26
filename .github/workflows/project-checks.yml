@@ -20,22 +20,39 @@ concurrency:
 
 jobs:
   source-tools:
-    name: Python unit tests and strict typing
+    name: Python, JVM input-policy and Nix checks
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - name: Check out project
         uses: actions/checkout@v4
         with:
           fetch-depth: 1
 
+      - name: Fetch only the pinned Brave Java test sources
+        shell: bash
+        run: |
+          set -euo pipefail
+          source_url="$(git config -f .gitmodules --get submodule.brave.url)"
+          source_sha="$(git ls-tree HEAD brave | awk '{print $3}')"
+          test -n "$source_url"
+          test -n "$source_sha"
+          git clone --depth=1 --filter=blob:none --no-checkout "$source_url" brave
+          git -C brave fetch --depth=1 --filter=blob:none origin "$source_sha"
+          git -C brave sparse-checkout init --no-cone
+          git -C brave sparse-checkout set --no-cone \
+            /android/java/org/chromium/chrome/browser/tv/TvRemoteInput.java \
+            /android/java/org/chromium/chrome/browser/tv/TvRemoteSession.java \
+            /tools/tv/remote-tests/TvRemoteSessionTest.java
+          git -C brave checkout --detach FETCH_HEAD
+          test -s brave/android/java/org/chromium/chrome/browser/tv/TvRemoteInput.java
+          test -s brave/android/java/org/chromium/chrome/browser/tv/TvRemoteSession.java
+          test -s brave/tools/tv/remote-tests/TvRemoteSessionTest.java
+
       - name: Install Nix
         uses: cachix/install-nix-action@v31
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Run Python unit tests
-        run: nix develop --command python3 -m unittest discover -s tests -v
-
-      - name: Run strict mypy checks
-        run: nix develop --command mypy --strict tools tests
+      - name: Run locked project checks
+        run: nix flake check --print-build-logs
