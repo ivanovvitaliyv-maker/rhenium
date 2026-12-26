@@ -1,0 +1,137 @@
+name: Android APK build
+
+on:
+  workflow_dispatch:
+    inputs:
+      abi:
+        description: Android system ABI to build
+        required: true
+        type: choice
+        default: arm32
+        options:
+          - arm32
+          - arm64
+          - x64
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rhenium-android-builder
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build API 30 APK (${{ github.event.inputs.abi }})
+    runs-on: [self-hosted, linux, x64, brave-tv-builder]
+    timeout-minutes: 360
+    steps:
+      - name: Check out the pinned project and full Brave source history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          submodules: true
+
+      - name: Build, verify manifest and preserve provenance
+        shell: bash
+        env:
+          ABI: ${{ github.event.inputs.abi }}
+          BRAVE_WORKSPACE: ${{ vars.BRAVE_WORKSPACE }}
+        run: |
+          set -euo pipefail
+          BRAVE_WORKSPACE="${BRAVE_WORKSPACE:-$HOME/.cache/brave-tv/workspace}"
+          BUILD_OUTPUT="$RUNNER_TEMP/brave-tv-build"
+          BUILD_LOG="$BUILD_OUTPUT/build.log"
+          UNIT="rhenium-android-${GITHUB_RUN_ID}"
+          mkdir -p "$BUILD_OUTPUT"
+
+          if systemd-run --user --wait --unit="$UNIT" --service-type=exec \
+            --property=MemoryAccounting=yes \
+            --property=MemoryHigh=18G --property=MemoryMax=22G \
+            --property=MemorySwapMax=0 \
+            --setenv=ABI="$ABI" \
+            --setenv=BRAVE_WORKSPACE="$BRAVE_WORKSPACE" \
+            --setenv=BUILD_OUTPUT="$BUILD_OUTPUT" \
+            --setenv=BUILD_LOG="$BUILD_LOG" \
+            --setenv=GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
+            --working-directory="$GITHUB_WORKSPACE" \
+            nix develop --command bash -euo pipefail -c '
+              python3 tools/checkout.py "$BRAVE_WORKSPACE"
+              cd "$BRAVE_WORKSPACE/src/brave"
+
+              case "$ABI" in
+                x64)
+                  BUILD_OUT=android_Debug
+                  set -- pnpm run build Debug --target_os=android --target_arch=x64 \
+                    --target_android_output_format=apk \
+                    --gn=android_static_analysis:on \
+                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+                  ;;
+                arm32)
+                  BUILD_OUT=android_Static_arm
+                  set -- pnpm run build Static --target_os=android --target_arch=arm \
+                    --target_android_output_format=apk \
+                    --gn=android_static_analysis:on \
+                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
+                    --gn=symbol_level:0 --gn=debuggable_apks:false
+                  ;;
+                arm64)
+                  BUILD_OUT=android_Static_arm64
+                  set -- pnpm run build Static --target_os=android --target_arch=arm64 \
+                    --target_android_output_format=apk \
+                    --gn=android_static_analysis:on \
+                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
+                    --gn=symbol_level:0 --gn=debuggable_apks:false
+                  ;;
+                *)
+                  echo "Unsupported ABI: $ABI" >&2
+                  exit 2
+                  ;;
+              esac
+
+              SISO_LIMITS=local=2,step=2 "$@" 2>&1 | tee "$BUILD_LOG"
+
+              APK="$(find "src/out/$BUILD_OUT/apks" -maxdepth 1 -type f -name "BraveMono*.apk" -print -quit)"
+              test -n "$APK"
+              cp "$APK" "$BUILD_OUTPUT/"
+              cp "src/out/$BUILD_OUT/args.gn" "$BUILD_OUTPUT/args.gn"
+
+              grep -q "^default_min_sdk_version = 30$" "$BUILD_OUTPUT/args.gn"
+              grep -q "^android_ndk_api_level = 30$" "$BUILD_OUTPUT/args.gn"
+
+              AAPT="$(command -v aapt || find src/third_party/android_sdk -type f -name aapt -print -quit)"
+              test -n "$AAPT"
+              "$AAPT" dump badging "$BUILD_OUTPUT/$(basename "$APK")" > "$BUILD_OUTPUT/badging.txt"
+              grep -q "sdkVersion:'30'" "$BUILD_OUTPUT/badging.txt"
+              case "$ABI" in
+                x64) grep -q "native-code:.*x86_64" "$BUILD_OUTPUT/badging.txt" ;;
+                arm32) grep -q "native-code:.*armeabi-v7a" "$BUILD_OUTPUT/badging.txt" ;;
+                arm64) grep -q "native-code:.*arm64-v8a" "$BUILD_OUTPUT/badging.txt" ;;
+              esac
+
+              sha256sum "$BUILD_OUTPUT/$(basename "$APK")" > "$BUILD_OUTPUT/SHA256SUMS"
+              {
+                echo "abi=$ABI"
+                echo "project_commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
+                echo "source_commit=$(git -C "$BRAVE_WORKSPACE/src/brave" rev-parse HEAD)"
+                echo "source_lock:"
+                cat "$GITHUB_WORKSPACE/upstream.json"
+              } > "$BUILD_OUTPUT/provenance.txt"
+            '
+          then
+            BUILD_STATUS=0
+          else
+            BUILD_STATUS=$?
+          fi
+
+          systemctl --user show "$UNIT" -p ActiveState -p Result -p MemoryCurrent -p MemoryPeak -p MemoryHigh -p MemoryMax > "$BUILD_OUTPUT/systemd.txt" || true
+          exit "$BUILD_STATUS"
+
+      - name: Upload APK, manifest, GN arguments and build evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: brave-tv-api30-${{ github.event.inputs.abi }}-${{ github.run_number }}
+          path: ${{ runner.temp }}/brave-tv-build/*
+          if-no-files-found: warn
+          retention-days: 14
