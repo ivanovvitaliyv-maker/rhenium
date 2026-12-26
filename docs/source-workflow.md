@@ -12,7 +12,8 @@ The previous TV patch is preserved in project Git history and old artifact direc
 git clone --recurse-submodules https://github.com/ivanovvitaliyv-maker/rhenium.git
 cd rhenium
 nix develop
-git -C brave switch tv-development
+git -C brave fetch origin tv-development
+git -C brave switch --track origin/tv-development
 ```
 
 For an existing project checkout, use `git submodule update --init brave`. Before switching a submodule branch, preserve any local changes and inspect its revision. For reproducing an older project commit, remain at its pinned submodule commit instead of switching to today's `tv-development` head.
