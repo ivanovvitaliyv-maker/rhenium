@@ -42,8 +42,8 @@ For the optimized ARM32 candidate, include the same floor explicitly:
 
 ```sh
 SISO_LIMITS=local=4 pnpm run build Static \
-  --target_os=android --target_arch=arm --target_android_output_format=apk \\
-  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 \\
+  --target_os=android --target_arch=arm --target_android_output_format=apk \
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 \
   --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
