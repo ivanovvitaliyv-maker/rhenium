@@ -54,5 +54,8 @@ jobs:
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Run locked project checks
-        run: nix flake check --print-build-logs
+      - name: Run Python unit tests and JVM source tests
+        run: nix develop --command python3 -m unittest discover -s tests -v
+
+      - name: Run strict mypy checks
+        run: nix develop --command mypy --strict tools tests
