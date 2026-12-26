@@ -66,7 +66,7 @@ fork artifacts as an API 30 release.
 | 64-bit ARM (`arm64-v8a`) | [ARM64 APK](https://github.com/smolcars/rhenium/releases/download/v0.1.1/rhenium-0.1.1-arm64.apk) |
 
 Choose your TV's Android system ABI; a 64-bit processor can run a 32-bit system.
-Both APKs use the Google Play app-signing identity. The release includes
+The upstream APKs use the upstream Google Play app-signing identity. The release includes
 [SHA-256 checksums](https://github.com/smolcars/rhenium/releases/download/v0.1.1/SHA256SUMS)
 and verification records. The Play Store listing is not publicly available yet.
 
@@ -83,10 +83,10 @@ For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
 adb -s DEVICE_SERIAL install -r --user 0 /path/to/rhenium-0.1.1-arm.apk
 ```
 
-Open **Rhenium** from your TV's app list. Release builds use
-`com.nitesh.rhenium`; earlier `com.brave.browser_default` development installs
-are separate apps and their browser data is not automatically migrated.
-Development build outputs retain their existing internal filenames.
+Open **Rhenium** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
+its independent application ID or signing key. Earlier `com.brave.browser_default`
+development installs are separate apps and their browser data is not automatically
+migrated. Development build outputs retain their existing internal filenames.
 
 ### Connect your phone
 
