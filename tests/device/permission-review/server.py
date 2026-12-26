@@ -9,7 +9,7 @@ from pathlib import Path
 
 PAGE = Path(__file__).with_name('index.html').read_bytes()
 SIZE = 12 * 1024 * 1024
-CHUNK = b'Rhenium synthetic review download.\\n' * 2048
+CHUNK = b'Rhenium synthetic review download.\n' * 2048
 LOCK = threading.Lock()
 
 
@@ -23,7 +23,7 @@ def main() -> None:
 
     def log(value: dict[str, object]) -> None:
         with LOCK, (args.evidence / 'server-events.jsonl').open('a') as output:
-            output.write(json.dumps({'serverTime': time.time(), **value}) + '\\n')
+            output.write(json.dumps({'serverTime': time.time(), **value}) + '\n')
 
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self) -> None:
