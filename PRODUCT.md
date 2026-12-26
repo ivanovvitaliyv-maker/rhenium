@@ -8,6 +8,34 @@ android
 
 ## Scope
 
+The supported product platform is Android TV and Google TV only. Phone/tablet,
+desktop, Fire TV, Tizen, webOS and other TV operating systems are not targets.
+
+## Platform and media requirements
+
+- Minimum OS for this fork: Android 11, API 30. The upstream Rhenium 0.1.1
+  prerelease remains API 29 and is not evidence that this fork has met the
+  higher floor. Chromium's Android build configuration defaults to API 29;
+  API 30 is a supported higher minimum, but the fork must be rebuilt with
+  `default_min_sdk_version=30` and `android_ndk_api_level=30`, then the
+  merged APK manifest and native build configuration must be checked.
+- Target 1080p as the baseline and native 3840×2160 output on capable TVs/boxes.
+  Native 4K means rendering/output at the device's actual 4K mode, not stretching
+  a 1080p UI or video. Test overscan-safe layout at both resolutions.
+- Hardware-accelerated video decoding is preferred. HDR10, HDR10+ and Dolby
+  Vision are capability-dependent on the TV/box, Android media stack, decoder,
+  browser pipeline, display and content; do not promise universal support.
+- HTML5 media and Web Audio should work where the underlying Chromium and
+  Android media stack support them. Codec coverage (AAC, MP3, Opus, Vorbis,
+  FLAC and others) must be measured per device. Stereo is the fallback.
+  5.1/7.1 output and Dolby Digital/DD+/Atmos passthrough are best-effort only
+  when the device, OS, output route, HDMI receiver, content and licensing all
+  permit them. Handle Bluetooth/HDMI/TV-speaker route changes dynamically.
+- Build targets: ARM32, ARM64 and x86-64. Generic AOSP boxes are best-effort;
+  certification, codecs, DRM and hardware acceleration may differ from
+  certified Android TV / Google TV devices.
+
+
 Native Android TV browser Home, browser menu and webpage remote navigation. The user selected Ambient and
 requested an implementation and engineering plan, including promotion of phone
 pairing from experimental to a normal Home feature. The phone companion keeps
