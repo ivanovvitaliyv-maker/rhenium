@@ -56,8 +56,9 @@ jobs:
             --setenv=BUILD_OUTPUT="$BUILD_OUTPUT" \
             --setenv=BUILD_LOG="$BUILD_LOG" \
             --setenv=GITHUB_WORKSPACE="$GITHUB_WORKSPACE" \
+            --setenv=NIX_BIN="$NIX_BIN" \
             --working-directory="$GITHUB_WORKSPACE" \
-            nix develop --command bash -euo pipefail -c '
+            "$NIX_BIN" develop --command bash -euo pipefail -c '
               python3 tools/checkout.py "$BRAVE_WORKSPACE"
               cd "$BRAVE_WORKSPACE/src/brave"
 
