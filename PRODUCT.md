@@ -83,11 +83,7 @@ after three seconds and the pointer wakes on movement.
 
 ## Brand Commitments
 
-The browser name is Rhenium. The user selected Mint Orbit (logo option A):
-three flat mint, teal and sage circular segments around a forest-green core.
-Use the approved SVG geometry for native icons and launcher artwork. Preserve
-Brave/Chromium attribution and the existing package/signing/profile identity
-during the branding rollout.
+Rhenium and Mint Orbit are inherited from the upstream project and remain the current working identity, not a final distribution decision. The final product name and artwork require the user's approval. Preserve accurate Brave/Chromium attribution and never present this fork as an official Brave release. Before distribution, assign an independent application ID, launcher identity and signing key; do not reuse Brave's official package/signing identity or assume compatibility with upstream Rhenium installs. Keep signing credentials out of Git.
 
 The user wants a modern, beautiful TV home and menu with a search bar inspired by
 the Google app and scenic or artist backgrounds inspired by idle Google TV.
