@@ -90,6 +90,19 @@ Timebox this phase and the initial setup to roughly 1–2 weeks, then reassess s
 
 ## 5 Make web video and device lifecycle reliable
 
+- [ ] Verify 1080p and native 4K output on capable hardware. Check Home, browser
+  panels, overscan-safe margins and actual video decode/output resolution; do not
+  count upscaled 1080p as native 4K.
+- [ ] Record decoder path, resolution, refresh rate and actual HDR output for
+  representative content. Claim HDR10/HDR10+/Dolby Vision only where the full
+  device, Android, decoder, browser, display and content path is verified.
+- [ ] Validate HTML5 media and Web Audio on representative pages; record codec
+  support per ABI/device. Stereo is the baseline; test 5.1/7.1 and DD/DD+/Atmos
+  passthrough only on a verified HDMI/receiver/content chain.
+- [ ] Verify audio continues and routes correctly when switching among TV
+  speakers, Bluetooth headphones and HDMI receivers; test disconnect/reconnect.
+- [ ] Build and smoke-test ARM32, ARM64 and x86-64 separately. Record generic
+  AOSP box limitations separately from certified Android TV / Google TV devices.
 - [ ] Test ordinary HTML5 video on the selected sites, including an embedded player and at least one adaptive stream. Target smooth 1080p on the selected hardware before considering higher resolutions.
 - [ ] Make play/pause, seek, fullscreen entry/exit and available captions usable with the remote. Check focus and pointer behavior around player overlays.
 - [ ] Verify hardware decoding where expected, audio focus, optional media-button handling and appropriate screensaver behavior during playback.
