@@ -8,6 +8,22 @@ The unmodified Brave x64 Debug APK built successfully at 03:17 EDT on 9 October 
 
 Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool versions are locked by [`flake.lock`](../flake.lock). The engineering plan is in [`engineering-plan.md`](engineering-plan.md).
 
+## Current source pin and rebuild gate
+
+The current parent-project `brave/` gitlink is
+`d29273ea6c5949cf82e8cc32e3bff9b869b4ff38` on the owned
+`tv-development` branch. It includes the Brave `v1.97.59` update
+(`c7357bfd2a76c2467ba1ae62593a81ae92c05205`) and Chromium
+`155.0.8059.85`, as recorded in `upstream.json`.
+
+The historical ARM32/x64 APK evidence later in this document and in
+`tv-package-reduction-evidence.md` is from the earlier Brave `v1.97.56` /
+Chromium `155.0.8059.40` source line. It is not a build or device-acceptance
+result for the current `d29273e` source pin. No current-pin APK is recorded
+here. Rebuild from the exact current gitlink, then repeat blocking Android
+analysis, ABI/manifest checks and the required emulator/device smoke tests
+before treating the updated engine as a release candidate.
+
 ## Optional products in Android builds
 
 Android fork defaults now set `enable_brave_news`, `enable_brave_wallet`,
@@ -22,6 +38,36 @@ The optimized ARM32 build with blocking Android analysis passes and produces a
 [product-removal evidence](tv-package-reduction-evidence.md) for source hashes,
 payload checks and the current emulator/TV verification status. Play AAB
 packaging and release signing are separate work.
+
+## Android 11 / API 30 floor for this fork
+
+The upstream Rhenium 0.1.1 APK declares API 29. This fork's intended minimum is
+deliberately raised to API 30 (Android 11). Confirm the exact pinned Chromium
+GN configuration and NDK inputs during the next builder run; do not change only
+the manifest or claim compliance from the upstream APK.
+
+For new builds, set both the Java/manifest minimum and the native NDK API to 30
+in GN. Apply these arguments to Debug, Static and Release builds:
+
+```text
+default_min_sdk_version = 30
+android_ndk_api_level = 30
+```
+
+For the optimized ARM32 candidate, include the same floor explicitly:
+
+```sh
+SISO_LIMITS=local=4 pnpm run build Static \
+  --target_os=android --target_arch=arm --target_android_output_format=apk \
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 \
+  --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+```
+
+After building, verify the final merged APK manifest reports minSdkVersion 30,
+inspect the generated GN arguments to confirm both values, and install/run on an
+API 30 emulator/device. Record native library ABI and Android ELF API metadata
+where available. Existing API 29 APKs and historical build evidence remain
+unchanged and must not be relabelled as API 30 builds.
 
 ## Enter the environment
 
@@ -75,13 +121,13 @@ The source pins inspected for this baseline are:
 From the external `src/brave` directory:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on
+SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
 Use a release build for performance evidence:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on
+SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
 The Debug command completed native/Java compilation and APK packaging. Use `SISO_LIMITS=local=4` to limit local execution on this 30 GiB builder. **The pinned Brave wrapper consumes `--ninja=j:N` but applies its Siso job limit only when remote execution is enabled** (`build/commands/lib/config.ts`, options parsing and `useRemoteExec` environment block). Our original `--ninja=j:8` therefore did not enforce eight local jobs. The current output directory is `src/out/android_Debug`; do not assume the architecture is part of that default directory name. The release command has not run. Use the exact prerequisite guidance for the pinned release in [Brave's Android build documentation](https://github.com/brave/brave-browser/wiki/Android-Development-Environment).
@@ -116,6 +162,7 @@ systemd-run --user --unit=brave-tv-baseline-j4 --service-type=exec \
     command time -v -o "$TV_BUILD_LOG.time" pnpm run build Debug \
       --target_os=android --target_arch=x64 --target_android_output_format=apk \
       --gn=android_static_analysis:on \
+      --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
       > "$TV_BUILD_LOG.log" 2>&1
   '
 systemctl --user show brave-tv-baseline-j4.service \

@@ -14,9 +14,19 @@ they do not block the next development feature.
 
 ## Scope and completion criteria
 
-Target Android TV and Google TV devices running Android 10 or newer, subject to the selected Brave release’s requirements. Validate on two physical devices: one modest device and one faster device. A standard D-pad, OK and Back remote must be enough for all core tasks; a keyboard, mouse or phone is optional.
+Target Android TV and Google TV devices running Android 11 / API 30 or newer for this fork. The upstream Rhenium 0.1.1 prerelease is API 29; it is a reference build, not proof that this fork meets the API 30 floor. Rebuild and verify the merged manifest and native API configuration before calling the fork API 30 compliant. Validate on two physical devices: one modest device and one faster device. A standard D-pad, OK and Back remote must be enough for all core tasks; a keyboard, mouse or phone is optional.
 
 The MVP includes URL/search entry, webpage interaction, a small tab switcher, bookmarks, history, private browsing, per-site Shields controls and ordinary web video playback. Reuse existing browser functionality wherever possible.
+
+Media and hardware targets: 1080p is the baseline; native 4K output is required
+on capable devices and must not be simulated by stretching 1080p. Hardware video
+decoding is required where the device supports it; record software fallbacks.
+HDR10/HDR10+/Dolby Vision, codec coverage, 5.1/7.1 and
+Dolby Digital/DD+/Atmos passthrough are device/OS/content/output-chain dependent
+and must be reported as tested capabilities, never universal promises. Stereo
+fallback and dynamic Bluetooth/HDMI/TV-speaker route handling are required.
+Target ARM32, ARM64 and x86-64 builds; generic AOSP boxes receive best-effort
+support with certification/DRM/codec limitations documented.
 
 The MVP is complete when all phase acceptance criteria below pass, the agreed must-work website flows pass on both devices, and a tester can install and update the signed build without developer assistance.
 
@@ -35,6 +45,7 @@ implementation and remaining security/device gates are tracked separately.
 - [x] Pin a supported Brave stable tag and its matching Chromium revision. Record the baseline and a minimal downstream branching/patch strategy; keep large upstream checkouts and build outputs out of this planning repository. See `upstream.json` and [the engineering plan](engineering-plan.md).
 - [x] Build an unmodified source baseline on the Linux builder. Record setup/build commands, duration, artifact size, checksum and provenance in `docs/build.md`. The first x64 Debug baseline completed on 9 October 2026; it is an emulator-ABI build.
 - [ ] Build for the selected physical-device ABIs and install the source baseline on both devices. Document installation commands and results in `docs/build.md` and `docs/device-tests.md`.
+- [ ] Before distribution, choose the final product name and assign an independent application ID, launcher identity and signing key. Verify side-by-side installation with official Brave and upstream Rhenium; do not reuse either product's signing identity or assume profile-data migration.
 
 **Acceptance:** a clean checkout can reproduce the documented source build, it launches on both devices, and `docs/device-tests.md` records the stock/source baseline and initial blockers. This means repeatable builds, not a claim of byte-for-byte reproducibility.
 
@@ -80,6 +91,19 @@ Timebox this phase and the initial setup to roughly 1–2 weeks, then reassess s
 
 ## 5 Make web video and device lifecycle reliable
 
+- [ ] Verify 1080p and native 4K output on capable hardware. Check Home, browser
+  panels, overscan-safe margins and actual video decode/output resolution; do not
+  count upscaled 1080p as native 4K.
+- [ ] Record decoder path, resolution, refresh rate and actual HDR output for
+  representative content. Claim HDR10/HDR10+/Dolby Vision only where the full
+  device, Android, decoder, browser, display and content path is verified.
+- [ ] Validate HTML5 media and Web Audio on representative pages; record codec
+  support per ABI/device. Stereo is the baseline; test 5.1/7.1 and DD/DD+/Atmos
+  passthrough only on a verified HDMI/receiver/content chain.
+- [ ] Verify audio continues and routes correctly when switching among TV
+  speakers, Bluetooth headphones and HDMI receivers; test disconnect/reconnect.
+- [ ] Build and smoke-test ARM32, ARM64 and x86-64 separately. Record generic
+  AOSP box limitations separately from certified Android TV / Google TV devices.
 - [ ] Test ordinary HTML5 video on the selected sites, including an embedded player and at least one adaptive stream. Target smooth 1080p on the selected hardware before considering higher resolutions.
 - [ ] Make play/pause, seek, fullscreen entry/exit and available captions usable with the remote. Check focus and pointer behavior around player overlays.
 - [ ] Verify hardware decoding where expected, audio focus, optional media-button handling and appropriate screensaver behavior during playback.
