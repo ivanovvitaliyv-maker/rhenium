@@ -44,6 +44,7 @@ implementation and remaining security/device gates are tracked separately.
 - [x] Pin a supported Brave stable tag and its matching Chromium revision. Record the baseline and a minimal downstream branching/patch strategy; keep large upstream checkouts and build outputs out of this planning repository. See `upstream.json` and [the engineering plan](engineering-plan.md).
 - [x] Build an unmodified source baseline on the Linux builder. Record setup/build commands, duration, artifact size, checksum and provenance in `docs/build.md`. The first x64 Debug baseline completed on 9 October 2026; it is an emulator-ABI build.
 - [ ] Build for the selected physical-device ABIs and install the source baseline on both devices. Document installation commands and results in `docs/build.md` and `docs/device-tests.md`.
+- [ ] Before distribution, choose the final product name and assign an independent application ID, launcher identity and signing key. Verify side-by-side installation with official Brave and upstream Rhenium; do not reuse either product's signing identity or assume profile-data migration.
 
 **Acceptance:** a clean checkout can reproduce the documented source build, it launches on both devices, and `docs/device-tests.md` records the stock/source baseline and initial blockers. This means repeatable builds, not a claim of byte-for-byte reproducibility.
 
