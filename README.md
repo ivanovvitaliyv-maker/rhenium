@@ -54,9 +54,11 @@ The menu also exposes **Jump between elements** and **Browse page**.
 
 ## Get started
 
-Rhenium **0.1.1** is available as a [prerelease](https://github.com/smolcars/rhenium/releases/tag/v0.1.1)
-for Android TV and Google TV. The APKs declare Android 10 (API 29) as their minimum;
-physical release testing used Android 14.
+The upstream Rhenium **0.1.1** [prerelease](https://github.com/smolcars/rhenium/releases/tag/v0.1.1)
+provides reference APKs for Android TV and Google TV. Those upstream APKs declare
+Android 10 (API 29). This fork targets Android 11 (API 30) and its own independent
+release identity is not yet finalized; do not treat the upstream APKs or historical
+fork artifacts as an API 30 release.
 
 | Android system ABI | Download |
 | --- | --- |
@@ -104,7 +106,7 @@ Allow substantial disk space and memory for the Chromium build; follow the
 [build guide](docs/build.md) for initialization and resource limits.
 
 ```sh
-git clone --recurse-submodules https://github.com/smolcars/rhenium.git
+git clone --recurse-submodules https://github.com/ivanovvitaliyv-maker/rhenium.git
 cd rhenium
 nix develop
 python3 tools/checkout.py "$HOME/.cache/brave-tv/workspace"
@@ -122,7 +124,8 @@ Build for an x86-64 Android TV emulator:
 ```sh
 SISO_LIMITS=local=4 pnpm run build Debug \
   --target_os=android --target_arch=x64 --target_android_output_format=apk \
-  --gn=android_static_analysis:on
+  --gn=android_static_analysis:on \\
+  --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
 For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configuration:
@@ -141,7 +144,7 @@ Keep existing dependencies and build outputs when rebuilding.
 ### Source and checks
 
 This repository contains the development environment, tooling, artwork and docs.
-The browser source is the [`brave/` submodule](https://github.com/smolcars/brave-tv-core).
+The browser source is the [`brave/` submodule](https://github.com/ivanovvitaliyv-maker/brave-tv-core).
 Edit it directly, commit and push its source changes, then commit the updated
 submodule reference here. The [source workflow](docs/source-workflow.md) explains
 how to synchronize the external builder safely.
@@ -162,7 +165,7 @@ device tests verify the actual browser.
 Read the [Rhenium Privacy Policy](docs/privacy-policy.md) for browser data,
 network requests, phone controls and privacy contact details.
 
-[Report a bug or suggest a feature](https://github.com/smolcars/rhenium/issues).
+[Report a bug or suggest a feature](https://github.com/ivanovvitaliyv-maker/rhenium/issues).
 For bugs, include the TV model, Android version, browser source/build revision,
 website and steps to reproduce. Screenshots or a short recording help with
 remote-navigation issues; remove personal information before sharing them.
