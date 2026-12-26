@@ -15,10 +15,10 @@ desktop, Fire TV, Tizen, webOS and other TV operating systems are not targets.
 
 - Minimum OS for this fork: Android 11, API 30. The upstream Rhenium 0.1.1
   prerelease remains API 29 and is not evidence that this fork has met the
-  higher floor. Chromium's Android build configuration defaults to API 29;
-  API 30 is a supported higher minimum, but the fork must be rebuilt with
-  `default_min_sdk_version=30` and `android_ndk_api_level=30`, then the
-  merged APK manifest and native build configuration must be checked.
+  higher floor. API 30 is the deliberate higher minimum for this fork; confirm
+  the exact pinned Chromium GN configuration and NDK inputs during the build,
+  then verify `default_min_sdk_version=30`, `android_ndk_api_level=30` and the
+  merged APK manifest.
 - Target 1080p as the baseline and native 3840×2160 output on capable TVs/boxes.
   Native 4K means rendering/output at the device's actual 4K mode, not stretching
   a 1080p UI or video. Test overscan-safe layout at both resolutions.
