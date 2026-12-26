@@ -124,7 +124,7 @@ Build for an x86-64 Android TV emulator:
 ```sh
 SISO_LIMITS=local=4 pnpm run build Debug \
   --target_os=android --target_arch=x64 --target_android_output_format=apk \
-  --gn=android_static_analysis:on \\
+  --gn=android_static_analysis:on \
   --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
 ```
 
@@ -133,7 +133,7 @@ For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configur
 ```sh
 SISO_LIMITS=local=4 pnpm run build Static \
   --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=symbol_level:0 --gn=debuggable_apks:false
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
 Choose the target for your device's ABI. These commands produce
