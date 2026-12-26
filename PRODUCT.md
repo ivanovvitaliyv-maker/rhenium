@@ -22,7 +22,7 @@ desktop, Fire TV, Tizen, webOS and other TV operating systems are not targets.
 - Target 1080p as the baseline and native 3840×2160 output on capable TVs/boxes.
   Native 4K means rendering/output at the device's actual 4K mode, not stretching
   a 1080p UI or video. Test overscan-safe layout at both resolutions.
-- Hardware-accelerated video decoding is preferred. HDR10, HDR10+ and Dolby
+- Use hardware-accelerated video decoding where the device and content support it; record any software fallback and its resolution/performance limits. HDR10, HDR10+ and Dolby
   Vision are capability-dependent on the TV/box, Android media stack, decoder,
   browser pipeline, display and content; do not promise universal support.
 - HTML5 media and Web Audio should work where the underlying Chromium and
