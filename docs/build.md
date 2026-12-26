@@ -69,6 +69,32 @@ API 30 emulator/device. Record native library ABI and Android ELF API metadata
 where available. Existing API 29 APKs and historical build evidence remain
 unchanged and must not be relabelled as API 30 builds.
 
+## GitHub Actions Android builder
+
+The lightweight hosted CI validates Python/JVM source tests and strict typing;
+it does not build Chromium. The full APK build needs the persistent x86-64 Linux
+builder and its large Chromium checkout/cache. The manual
+[Android APK workflow](../.github/workflows/android-build.yml) targets a
+self-hosted runner labelled `brave-tv-builder`, with Nix flakes, the existing
+30 GiB resource-managed builder environment, a user systemd manager and the
+existing `~/.cache/brave-tv/workspace` cache.
+
+Register the self-hosted runner for this repository from **Settings → Actions
+→ Runners** on that builder machine, and add the custom label
+`brave-tv-builder`. Keep the runner on the same host that owns the existing
+Chromium workspace so it can reuse the retained compile outputs. The workflow
+checks out the complete Brave submodule history (needed by
+`tools/checkout.py`), fast-forwards the external workspace to the exact
+project gitlink, builds one selected ABI, verifies both GN API-30 values and
+the merged APK manifest/ABI with `aapt`, then uploads the APK, hash, build log,
+GN arguments and provenance.
+
+Run it manually from **Actions → Android APK build → Run workflow** and select
+`arm32`, `arm64` or `x64`. It serializes builds against the shared workspace
+and applies the documented 18/22 GiB systemd memory limits. A queued job means
+the runner is not connected or does not carry the required label; it does not
+mean the Android build has started.
+
 ## Enter the environment
 
 From the project directory:
