@@ -20,7 +20,8 @@ The MVP includes URL/search entry, webpage interaction, a small tab switcher, bo
 
 Media and hardware targets: 1080p is the baseline; native 4K output is required
 on capable devices and must not be simulated by stretching 1080p. Hardware video
-decoding is preferred. HDR10/HDR10+/Dolby Vision, codec coverage, 5.1/7.1 and
+decoding is required where the device supports it; record software fallbacks.
+HDR10/HDR10+/Dolby Vision, codec coverage, 5.1/7.1 and
 Dolby Digital/DD+/Atmos passthrough are device/OS/content/output-chain dependent
 and must be reported as tested capabilities, never universal promises. Stereo
 fallback and dynamic Bluetooth/HDMI/TV-speaker route handling are required.
