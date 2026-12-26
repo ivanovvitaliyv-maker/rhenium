@@ -136,6 +136,8 @@ SISO_LIMITS=local=4 pnpm run build Static \
   --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
+For 64-bit ARM devices, use `--target_arch=arm64` with the same API 30 GN
+arguments. ARM64 and x86-64 physical TV acceptance are still separate test gates.
 Choose the target for your device's ABI. These commands produce
 `src/out/android_Debug/apks/BraveMonox64.apk` and
 `src/out/android_Static_arm/apks/BraveMonoarm.apk`, relative to the external workspace.
