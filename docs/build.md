@@ -8,6 +8,22 @@ The unmodified Brave x64 Debug APK built successfully at 03:17 EDT on 9 October 
 
 Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool versions are locked by [`flake.lock`](../flake.lock). The engineering plan is in [`engineering-plan.md`](engineering-plan.md).
 
+## Current source pin and rebuild gate
+
+The current parent-project `brave/` gitlink is
+`d29273ea6c5949cf82e8cc32e3bff9b869b4ff38` on the owned
+`tv-development` branch. It includes the Brave `v1.97.59` update
+(`c7357bfd2a76c2467ba1ae62593a81ae92c05205`) and Chromium
+`155.0.8059.85`, as recorded in `upstream.json`.
+
+The historical ARM32/x64 APK evidence later in this document and in
+`tv-package-reduction-evidence.md` is from the earlier Brave `v1.97.56` /
+Chromium `155.0.8059.40` source line. It is not a build or device-acceptance
+result for the current `d29273e` source pin. No current-pin APK is recorded
+here. Rebuild from the exact current gitlink, then repeat blocking Android
+analysis, ABI/manifest checks and the required emulator/device smoke tests
+before treating the updated engine as a release candidate.
+
 ## Optional products in Android builds
 
 Android fork defaults now set `enable_brave_news`, `enable_brave_wallet`,
