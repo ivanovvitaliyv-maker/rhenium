@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+<title id="title">Brave TV provisional launcher icon</title>
+<rect width="512" height="512" rx="112" fill="#0B1016"/>
+<rect x="76" y="76" width="360" height="360" rx="58" fill="#9FE8C3"/>
+<rect x="104" y="104" width="304" height="304" rx="30" fill="#0B1016"/>
+<path d="M104 160h304v30H104z" fill="#253342"/>
+<g fill="#9FE8C3"><circle cx="142" cy="139" r="10"/><circle cx="178" cy="139" r="10"/><circle cx="214" cy="139" r="10"/><path d="M210 232 344 304l-57 20-28 60z"/></g>
+</svg>
