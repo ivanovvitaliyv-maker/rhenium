@@ -178,7 +178,7 @@ screenshots for UI changes, including enlarged system text. Original contributio
 use MPL 2.0; preserve existing license headers and third-party notices.
 
 Useful references: [build guide](docs/build.md) · [emulator setup](docs/emulator.md) ·
-[device testing](docs/device-tests.md) · [design system](DESIGN.md) ·
+[device testing](docs/device-tests.md) · [Brave TV Material 3 design system](docs/brave-tv-design-system.md) · [legacy Rhenium Ambient design](DESIGN.md) ·
 [current branding and hardware evidence](docs/rhenium-branding-evidence.md).
 
 ## License and credits
