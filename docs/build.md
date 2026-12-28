@@ -87,7 +87,7 @@ Register the self-hosted runner for this repository from **Settings → Actions
 Chromium workspace so it can reuse the retained compile outputs. The workflow
 checks out the complete Brave submodule history (needed by
 `tools/checkout.py`), fast-forwards the external workspace to the exact
-project gitlink, builds one selected ABI, verifies both GN API-30 values and
+project gitlink, builds one selected ABI, verifies both GN API-29 values and
 the merged APK manifest/ABI with `aapt`, then uploads the APK, hash, build log,
 GN arguments and provenance.
 
