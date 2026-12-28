@@ -25,7 +25,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build API 30 APK (${{ github.event.inputs.abi || 'arm64' }})
+    name: Build API 29 APK (${{ github.event.inputs.abi || 'arm64' }})
     runs-on: [self-hosted, linux, x64, brave-tv-builder]
     timeout-minutes: 360
     steps:
@@ -71,14 +71,14 @@ jobs:
                   set -- pnpm run build Debug --target_os=android --target_arch=x64 \
                     --target_android_output_format=apk \
                     --gn=android_static_analysis:on \
-                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+                    --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29
                   ;;
                 arm32)
                   BUILD_OUT=android_Static_arm
                   set -- pnpm run build Static --target_os=android --target_arch=arm \
                     --target_android_output_format=apk \
                     --gn=android_static_analysis:on \
-                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
+                    --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29 \
                     --gn=symbol_level:0 --gn=debuggable_apks:false
                   ;;
                 arm64)
@@ -86,7 +86,7 @@ jobs:
                   set -- pnpm run build Static --target_os=android --target_arch=arm64 \
                     --target_android_output_format=apk \
                     --gn=android_static_analysis:on \
-                    --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
+                    --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29 \
                     --gn=symbol_level:0 --gn=debuggable_apks:false
                   ;;
                 *)
@@ -102,13 +102,13 @@ jobs:
               cp "$APK" "$BUILD_OUTPUT/"
               cp "src/out/$BUILD_OUT/args.gn" "$BUILD_OUTPUT/args.gn"
 
-              grep -q "^default_min_sdk_version = 30$" "$BUILD_OUTPUT/args.gn"
-              grep -q "^android_ndk_api_level = 30$" "$BUILD_OUTPUT/args.gn"
+              grep -q "^default_min_sdk_version = 29$" "$BUILD_OUTPUT/args.gn"
+              grep -q "^android_ndk_api_level = 29$" "$BUILD_OUTPUT/args.gn"
 
               AAPT="$(command -v aapt || find src/third_party/android_sdk -type f -name aapt -print -quit)"
               test -n "$AAPT"
               "$AAPT" dump badging "$BUILD_OUTPUT/$(basename "$APK")" > "$BUILD_OUTPUT/badging.txt"
-              grep -q "sdkVersion:'30'" "$BUILD_OUTPUT/badging.txt"
+              grep -q "sdkVersion:'29'" "$BUILD_OUTPUT/badging.txt"
               case "$ABI" in
                 x64) grep -q "native-code:.*x86_64" "$BUILD_OUTPUT/badging.txt" ;;
                 arm32) grep -q "native-code:.*armeabi-v7a" "$BUILD_OUTPUT/badging.txt" ;;
@@ -137,7 +137,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: brave-tv-api30-${{ github.event.inputs.abi || 'arm64' }}-${{ github.run_number }}
+          name: brave-tv-api29-${{ github.event.inputs.abi || 'arm64' }}-${{ github.run_number }}
           path: ${{ runner.temp }}/brave-tv-build/*
           if-no-files-found: warn
           retention-days: 14
