@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="Rhenium Mint Orbit logo">
-  <h1>Rhenium</h1>
+  <img src="assets/brave-tv-icon.svg" width="112" height="112" alt="Brave TV provisional browser icon">
+  <h1>Brave TV (provisional)</h1>
   <p><strong>A simple browser with ad blocking and private browsing.</strong></p>
   <p>Built for Android TV and Google TV. Powered by Brave and Chromium.</p>
   <p>
@@ -12,9 +12,9 @@
   </p>
 </div>
 
-![Rhenium running on a Chromecast: scenic Home, Mint Orbit logo, search, favorites and browser navigation](.impeccable/review/rhenium-branding/tv-final-home.png)
+![Brave TV provisional Android TV banner](assets/brave-tv-banner.svg)
 
-Rhenium brings everyday web browsing to the television, with a native interface
+Brave TV brings Brave-powered web browsing to the television, with a native interface
 designed for a remote and a screen across the room. Search, open your favorite
 sites, switch tabs and browse pages using the D-pad. A pointer is a long press away.
 
@@ -83,7 +83,7 @@ For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
 adb -s DEVICE_SERIAL install -r --user 0 /path/to/rhenium-0.1.1-arm.apk
 ```
 
-Open **Rhenium** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
+Open **Brave TV** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
 its independent application ID or signing key. Earlier `com.brave.browser_default`
 development installs are separate apps and their browser data is not automatically
 migrated. Development build outputs retain their existing internal filenames.
