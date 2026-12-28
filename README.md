@@ -56,9 +56,10 @@ The menu also exposes **Jump between elements** and **Browse page**.
 
 The upstream Rhenium **0.1.1** [prerelease](https://github.com/smolcars/rhenium/releases/tag/v0.1.1)
 provides reference APKs for Android TV and Google TV. Those upstream APKs declare
-Android 10 (API 29). This fork targets Android 11 (API 30) and its own independent
-release identity is not yet finalized; do not treat the upstream APKs or historical
-fork artifacts as an API 30 release.
+Android 10 (API 29). This fork now targets Android 10 (API 29) with the pinned
+modern Brave/Chromium source. The current source still requires a fresh build and
+manifest verification before an API 29 APK can be claimed. Its independent release
+identity is not yet finalized.
 
 | Android system ABI | Download |
 | --- | --- |
@@ -125,7 +126,7 @@ Build for an x86-64 Android TV emulator:
 SISO_LIMITS=local=4 pnpm run build Debug \
   --target_os=android --target_arch=x64 --target_android_output_format=apk \
   --gn=android_static_analysis:on \
-  --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+  --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29
 ```
 
 For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configuration:
@@ -133,10 +134,10 @@ For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configur
 ```sh
 SISO_LIMITS=local=4 pnpm run build Static \
   --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
-For 64-bit ARM devices, use `--target_arch=arm64` with the same API 30 GN
+For 64-bit ARM devices, use `--target_arch=arm64` with the same API 29 GN
 arguments. ARM64 and x86-64 physical TV acceptance are still separate test gates.
 Choose the target for your device's ABI. These commands produce
 `src/out/android_Debug/apks/BraveMonox64.apk` and
