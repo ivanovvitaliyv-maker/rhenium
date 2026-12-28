@@ -1,13 +1,16 @@
 name: Android APK build
 
 on:
+  push:
+    branches:
+      - source/brave-tv-material3
   workflow_dispatch:
     inputs:
       abi:
         description: Android system ABI to build
         required: true
         type: choice
-        default: arm32
+        default: arm64
         options:
           - arm32
           - arm64
@@ -22,7 +25,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build API 30 APK (${{ github.event.inputs.abi }})
+    name: Build API 30 APK (${{ github.event.inputs.abi || 'arm64' }})
     runs-on: [self-hosted, linux, x64, brave-tv-builder]
     timeout-minutes: 360
     steps:
@@ -35,7 +38,7 @@ jobs:
       - name: Build, verify manifest and preserve provenance
         shell: bash
         env:
-          ABI: ${{ github.event.inputs.abi }}
+          ABI: ${{ github.event.inputs.abi || 'arm64' }}
           BRAVE_WORKSPACE: ${{ vars.BRAVE_WORKSPACE }}
         run: |
           set -euo pipefail
@@ -134,7 +137,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: brave-tv-api30-${{ github.event.inputs.abi }}-${{ github.run_number }}
+          name: brave-tv-api30-${{ github.event.inputs.abi || 'arm64' }}-${{ github.run_number }}
           path: ${{ runner.temp }}/brave-tv-build/*
           if-no-files-found: warn
           retention-days: 14
