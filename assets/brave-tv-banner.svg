@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" role="img" aria-labelledby="title">
+<title id="title">Brave TV Android TV banner</title>
+<rect width="320" height="180" fill="#0B1016"/>
+<rect x="40" y="28" width="94" height="124" rx="14" fill="#9FE8C3"/>
+<rect x="51" y="40" width="72" height="100" rx="7" fill="#0B1016"/>
+<path d="M51 58h72v8H51z" fill="#253342"/>
+<g fill="#9FE8C3"><circle cx="63" cy="51" r="3"/><circle cx="75" cy="51" r="3"/><circle cx="87" cy="51" r="3"/><path d="m77 82 28 16-12 4-6 14z"/></g>
+<g fill="none" stroke="#F1F5F9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M151 56h17q15 0 15 13t-15 15q19 2 19 16t-18 15h-18z M158 63v17h10q8 0 8-9t-8-8z M158 87v21h11q11 0 11-10t-11-11z"/>
+<path d="M198 115V56h16q17 0 17 16t-17 16h-8v27 M206 63v18h8q10 0 10-9t-10-9z"/>
+<path d="m242 56 17 59 17-59"/>
+<path d="M280 56h32 M296 56v59"/>
+</g>
+<g fill="none" stroke="#9FE8C3" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<path d="M153 137h25 M165 137v29 M181 137l16 29 16-29"/>
+</g>
+</svg>
