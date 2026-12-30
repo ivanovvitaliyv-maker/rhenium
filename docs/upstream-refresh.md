@@ -52,3 +52,27 @@ As of this audit, GitHub Actions has no run for workflow ID `469655359` (`.githu
 ## Current decision
 
 Keep the current source pin unchanged until the full source merge, CI, API 30 builds and TV acceptance gates pass. If the builder is not yet registered, register it on the existing persistent Linux build machine from the repository's **Settings → Actions → Runners** page; do not share its one-time registration token in chat.
+
+
+## Follow-up audit (30 December 2026)
+
+The historical 28 December source snapshot above is superseded by the following
+TV-only work; its upstream divergence assessment remains relevant.
+
+- Current TV source branch: `tv-development`, commit
+  `668aee89a25084f703cfa54df302686fc933b463`.
+- This revision adds a host-JVM regression suite for the production
+  `TvRemoteInput` policy (12 cases) and expands the native TV presentation
+  launcher/remote contracts. The source-side hosted workflow passed, including
+  the Java tests, Android XML/branding assertions and `aapt2` resource
+  compilation: [run 52748880299](https://github.com/ivanovvitaliyv-maker/brave-tv-core/actions/runs/52748880299).
+- Parent project PR #13 is being updated to pin this exact source revision.
+- The intended minimum OS has changed from the earlier API 30 plan to Android
+  10/API 29, retaining the modern Chromium 155 line. API 29 is still not
+  verified by a full build or merged APK manifest.
+- The official Brave 1.101.68 / Chromium 159 candidate remains a separate,
+  substantial source integration. Do not mix it into the TV regression work or
+  update `upstream.json` until the security refresh is reviewed and validated.
+
+The authoritative ongoing process is now
+[`upstream-security-updates.md`](upstream-security-updates.md).
