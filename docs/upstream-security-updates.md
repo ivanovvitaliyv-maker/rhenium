@@ -7,52 +7,70 @@ Brave source and its pinned Chromium revision; changing the version label alone
 does not update the browser. The TV fork must be reconciled with a reviewed
 upstream source revision, then validated before its project pin moves.
 
-The current known source baseline is Brave **1.97.59** / Chromium
-**155.0.8059.85**. The parent project pins the exact TV source commit through
-the `brave/` submodule and records the upstream ancestry anchor in
-[`upstream.json`](../upstream.json). These values must remain consistent.
+The current source baseline is Brave **1.97.59** / Chromium
+**155.0.8059.85**. The parent pins TV source commit
+`b17d60a942e62ec17a6199cf511e0f93a0b999b1`; `upstream.json` records the
+matching Brave ancestry anchor and Chromium version.
 
 ## Monitoring
 
-- Review official Brave stable releases and security advisories at least weekly.
+- Review official Brave stable releases and Android release notes at least
+  weekly.
 - Check Chromium security release announcements and the Chromium security
   dashboard for fixes relevant to the pinned milestone.
 - Treat a new stable Brave release, a Chromium security fix, or a high/critical
   advisory affecting the pinned version as a refresh trigger.
-- Record the advisory/release date, affected versions, fixed version, CVE
-  identifiers and the source/tag evidence in the refresh review.
-- Do not infer safety from a green project CI run: lightweight CI does not build
-  or execute Chromium.
+- Record advisory/release date, affected versions, fixed version, CVE
+  identifiers and source/tag evidence.
+- Do not infer safety from green project CI: lightweight CI does not build or
+  execute Chromium.
+
+At the 30 December 2026 review, Brave's official release history lists stable
+**1.101.68** (22 December) with Chromium **159.0.8154.113**. The Android
+release notes list 1.101.67 (18 December) with the same Chromium revision.
+This is the next stable candidate to assess, not an approved source pin.
+The 1.102 line remains prerelease at this review (for example 1.102.73,
+Chromium 160.0.8195.60, on 29 December). Do not use Beta or Nightly as the
+production pin simply because it has a higher version number.
+
+Official references: [Brave release history](https://versions.brave.com/history/),
+[Brave release notes](https://brave.com/latest/),
+[Brave Browser releases](https://github.com/brave/brave-browser/releases),
+[Chromium security announcements](https://chromereleases.googleblog.com/).
 
 ## Source refresh procedure
 
-1. Preserve the current `tv-development` branch and parent submodule gitlink as
-   a known-good reference. Never force-push or rewrite the accepted baseline.
+1. Preserve the current `tv-development` branch and parent submodule gitlink
+   as a known-good reference. Never force-push or rewrite the accepted baseline.
 2. Create a separate source integration branch from the current TV source pin.
 3. Fetch the exact official Brave stable tag and verify its signed tag and
-   resolved commit. Record the corresponding Chromium version from the source.
-4. Compare the official tag with the TV branch. If histories have diverged,
-   perform a deliberate merge/rebase in the integration branch; do not simply
-   edit `upstream.json` or replace the whole TV branch.
-5. Review conflicts and the complete diff, especially Android manifests,
+   resolved commit. Record the corresponding Chromium version from that tag's
+   `package.json`.
+4. Compare the official tag with the current TV branch. Recompute ancestry and
+   path overlap from the exact current head; older divergence counts from
+   earlier source commits are historical, not current evidence.
+5. If histories have diverged, perform a deliberate merge in the integration
+   branch. Do not simply edit `upstream.json` or replace the TV branch.
+6. Review conflicts and the complete diff, especially Android manifests,
    Java/Kotlin, GN/build files, Chromium DEPS/CIPD pins, product flags, TV
    remote-input handling, resources and regression tests.
-6. Retain or re-apply TV-specific changes only after checking whether upstream
-   has changed the surrounding APIs or behavior. Remove obsolete downstream
+7. Retain or re-apply TV-specific changes only after checking whether upstream
+   changed the surrounding APIs or behavior. Remove obsolete downstream
    patches when upstream has incorporated equivalent fixes.
-7. Update `upstream.json` only when the merged source package actually reports
+8. Update `upstream.json` only when the merged source package actually reports
    the new Chromium version and contains the verified upstream commit as an
-   ancestor. Keep the tag, commit and version exact.
-8. Verify that `tools/checkout.py` accepts the new ancestry and version.
-   Update the parent `brave/` submodule gitlink to the reviewed merge commit.
-9. Run project tests, strict typing and Nix checks, plus source-side TV
-   resource/remote regression workflows. Fix failures and repeat.
-10. When a suitable full builder is available, run blocking Android analysis,
-    build API 29 APKs for each supported ABI, and inspect generated GN args,
-    merged manifest minSdk, ABI, signatures and provenance.
-11. Run Android TV emulator and physical-device acceptance before promoting
-    the source pin. Include D-pad/OK/Back, pointer mode, focus recovery, tabs,
-    Shields, downloads, media playback, website compatibility and API 29 launch.
+   ancestor. Keep tag, commit and version exact.
+9. Verify `tools/checkout.py` accepts the new ancestry and version. Update
+   the parent `brave/` submodule gitlink to the reviewed merge commit.
+10. Run project tests, strict mypy, Nix checks, source-side TV resource and
+    remote-input regression workflows. Re-run product payload and disabled
+    feature checks.
+11. When a suitable full builder is available, run blocking Android analysis,
+    build API 29 APKs for each supported ABI, and inspect GN args, merged
+    manifest minSdk, native ABI, signatures and provenance.
+12. Run Android TV emulator and physical-device acceptance before promoting
+    the source pin: D-pad/OK/Back, pointer mode, focus recovery, tabs, Shields,
+    downloads, media playback, website compatibility and API 29 launch.
 
 ## Severity and response targets
 
@@ -77,7 +95,6 @@ of source commit, `upstream.json`, build configuration and artifacts; never
 mix a new lock with old source or vice versa.
 
 For every accepted refresh, preserve:
-
 - Official tag name, signed-tag verification and resolved upstream commit.
 - Chromium version and relevant CVE/advisory references.
 - TV integration commit and parent submodule gitlink.
@@ -88,8 +105,7 @@ For every accepted refresh, preserve:
 
 ## Current gate
 
-The current modern Chromium line is intentionally retained; Android 9/API 28
-is not a target. Android 10/API 29 is the intended minimum, but it remains
-unverified until a full build of the exact source pin confirms the GN values
-and merged APK manifest. Keep the current source pin unchanged until a
-security refresh is reviewed and the relevant validation gates pass.
+Keep Brave 1.97.59 / Chromium 155.0.8059.85 pinned. The v1.101.68 stable
+candidate is for a separate integration branch only. Android 10/API 29 is the
+intended minimum but remains unverified until a full build of the exact source
+pin confirms the GN values, merged APK manifest and runtime behavior.
