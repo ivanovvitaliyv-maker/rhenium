@@ -1,4 +1,6 @@
-# Rhenium branding delivery
+> **Archive notice:** This evidence records the retired Rhenium / Mint Orbit branding and its 2026 implementation. It is retained for engineering history only. It does not describe the current Brave TV identity, source pin, package identity, or release readiness.
+
+# Archived Rhenium branding delivery (historical)
 
 16 October 2026. The user approved Rhenium and **A · Mint Orbit**. The
 accepted vector is `docs/branding/rhenium-logo-options/rhenium-a.svg`, shown in
