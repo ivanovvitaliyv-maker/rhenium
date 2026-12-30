@@ -71,6 +71,7 @@ distribution are still to be finalized independently of official Brave.
 
 Follow [development and build status](docs/build.md), the
 [TV-native checklist](docs/tv-native-checklist.md) and the
+[Android 10 compatibility review](docs/android-10-compatibility.md) ·
 [upstream security-update process](docs/upstream-security-updates.md).
 
 ### Connect your phone
@@ -150,8 +151,8 @@ device tests verify the actual browser.
 
 ## Contributing
 
-Read the [project privacy policy](docs/privacy-policy.md) for browser data,
-network requests, phone controls and privacy contact details.
+Read the [development privacy notes](docs/privacy-policy.md). They are not a
+published privacy policy; release contact details and final data-flow review are pending.
 
 [Report a bug or suggest a feature](https://github.com/ivanovvitaliyv-maker/rhenium/issues).
 For bugs, include the TV model, Android version, browser source/build revision,
