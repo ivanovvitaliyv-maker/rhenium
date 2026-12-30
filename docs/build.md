@@ -1,28 +1,44 @@
-# Building Brave for Android with Nix
+# Building Brave TV for Android with Nix
 
 ## Current status
 
-Direct-source fork baseline `1a296306374e88237d6e3967ba967f8f0802458b` builds from the retained x64 cache in **4m07.92s**, with blocking Android analysis, four jobs and 18/22 GiB memory limits (`brave-tv-fork-x64-j4.service`, exit 0). The APK is preserved at `~/.cache/brave-tv/artifacts/tv-fork-v1.97.56-x64-debug-20261009/BraveMonox64.apk`: 853,917,577 bytes, SHA-256 `d21d0c5680f521f0dab43be220e4f80b807abeb557f612e51088d64d365cf363`. Signature verification and emulator update installation passed. The artifact contains GN arguments and source/project provenance; logs use `~/.cache/brave-tv/logs/build-fork-x64-20261009.{log,time}`. Fourteen project tests, strict mypy and Nix flake checks passed. No source/cache reset or dependency reinitialization was needed.
+The current parent-project source pin is Brave TV source commit
+`c8a6c0d0377610148bc27230a1b8032c58cac1b7` on `tv-development`.
+Its source lock is Brave `v1.97.59`, commit
+`c7357bfd2a76c2467ba1ae62593a81ae92c05205`, with Chromium
+`155.0.8059.85`. The authoritative values are in
+[`upstream.json`](../upstream.json); the parent repository pins the exact
+source through its `brave/` submodule gitlink.
 
-The unmodified Brave x64 Debug APK built successfully at 03:17 EDT on 9 October 2026. Its signature was verified and a separate baseline copy preserved before applying the [TV input patch](tv-prototype.md). The TV prototype completed at 06:25 EDT, including blocking Android static analysis. A subsequent onboarding focus correction rebuilt in 3m33s using the same compilation cache and passed its Android TV emulator regression. Both [prototype artifacts and provenance](tv-prototype.md#completed-prototype-artifact) are preserved separately. See [device evidence](device-tests.md#emulator-run-9-october-2026) for the exact runtime coverage; physical-TV acceptance remains open. The initial machine crash and resource-limit recovery are documented below.
+Hosted project checks and TV resource validation are available, but **no APK
+has been built from this exact source pin**. The full Chromium build requires a
+persistent high-memory Linux builder. The current Android build workflow has
+not received a job from its required self-hosted runner. Consequently, API 29,
+all three ABI outputs, and device compatibility remain unverified.
 
-Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool versions are locked by [`flake.lock`](../flake.lock). The engineering plan is in [`engineering-plan.md`](engineering-plan.md).
+The earlier 2026 build and emulator artifacts described in this document are
+historical evidence for older source revisions. They are not evidence that the
+current source pin builds or runs. Preserve them for comparison; do not
+reuse their APKs as current Brave TV releases.
+
+Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool
+versions are locked by [`flake.lock`](../flake.lock). The engineering plan is
+in [`engineering-plan.md`](engineering-plan.md).
 
 ## Current source pin and rebuild gate
 
 The current parent-project `brave/` gitlink is
-`d29273ea6c5949cf82e8cc32e3bff9b869b4ff38` on the owned
-`tv-development` branch. It includes the Brave `v1.97.59` update
-(`c7357bfd2a76c2467ba1ae62593a81ae92c05205`) and Chromium
-`155.0.8059.85`, as recorded in `upstream.json`.
+`c8a6c0d0377610148bc27230a1b8032c58cac1b7` on the owned
+`tv-development` branch. It matches the Brave `v1.97.59` commit
+`c7357bfd2a76c2467ba1ae62593a81ae92c05205` and Chromium
+`155.0.8059.85` recorded in `upstream.json`.
 
-The historical ARM32/x64 APK evidence later in this document and in
-`tv-package-reduction-evidence.md` is from the earlier Brave `v1.97.56` /
-Chromium `155.0.8059.40` source line. It is not a build or device-acceptance
-result for the current `d29273e` source pin. No current-pin APK is recorded
-here. Rebuild from the exact current gitlink, then repeat blocking Android
-analysis, ABI/manifest checks and the required emulator/device smoke tests
-before treating the updated engine as a release candidate.
+A fresh build from this exact gitlink must pass blocking Android analysis,
+confirm the generated GN values and merged APK minSdkVersion at API 29, and
+verify the expected ABI before it can be treated as a build candidate. Then
+run the matching emulator and physical-device acceptance checks. Older APK
+evidence elsewhere in this document remains historical and must not be
+relabeled as current-pin evidence.
 
 ## Optional products in Android builds
 
@@ -39,35 +55,37 @@ The optimized ARM32 build with blocking Android analysis passes and produces a
 payload checks and the current emulator/TV verification status. Play AAB
 packaging and release signing are separate work.
 
-## Android 11 / API 30 floor for this fork
+## Android 10 / API 29 minimum target
 
-The upstream Rhenium 0.1.1 APK declares API 29. This fork's intended minimum is
-deliberately raised to API 30 (Android 11). Confirm the exact pinned Chromium
-GN configuration and NDK inputs during the next builder run; do not change only
-the manifest or claim compliance from the upstream APK.
+This fork retains the modern pinned Brave/Chromium engine and intends to target
+Android 10 (API 29). Android 9 (API 28) is not supported by the current
+Chromium generation. The exact pinned source, GN configuration and NDK inputs
+must still be verified by a clean current-pin build; changing only the manifest
+is not sufficient. The upstream Rhenium APK is a separate application and is
+not evidence of this fork's compatibility.
 
-For new builds, set both the Java/manifest minimum and the native NDK API to 30
+For new builds, set both the Java/manifest minimum and native NDK API to 29
 in GN. Apply these arguments to Debug, Static and Release builds:
 
 ```text
-default_min_sdk_version = 30
-android_ndk_api_level = 30
+default_min_sdk_version = 29
+android_ndk_api_level = 29
 ```
 
 For the optimized ARM32 candidate, include the same floor explicitly:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Static \
-  --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 \
-  --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+SISO_LIMITS=local=4 pnpm run build Static \\
+  --target_os=android --target_arch=arm --target_android_output_format=apk \\
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:29 \\
+  --gn=android_ndk_api_level:29 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
-After building, verify the final merged APK manifest reports minSdkVersion 30,
+After building, verify the final merged APK manifest reports minSdkVersion 29,
 inspect the generated GN arguments to confirm both values, and install/run on an
-API 30 emulator/device. Record native library ABI and Android ELF API metadata
-where available. Existing API 29 APKs and historical build evidence remain
-unchanged and must not be relabelled as API 30 builds.
+API 29 emulator/device. Record native library ABI and Android ELF API metadata
+where available. Historical API 30 build evidence remains unchanged and must
+not be relabelled as API 29 evidence.
 
 ## GitHub Actions Android builder
 
@@ -85,7 +103,7 @@ Register the self-hosted runner for this repository from **Settings → Actions
 Chromium workspace so it can reuse the retained compile outputs. The workflow
 checks out the complete Brave submodule history (needed by
 `tools/checkout.py`), fast-forwards the external workspace to the exact
-project gitlink, builds one selected ABI, verifies both GN API-30 values and
+project gitlink, builds one selected ABI, verifies both GN API-29 values and
 the merged APK manifest/ABI with `aapt`, then uploads the APK, hash, build log,
 GN arguments and provenance.
 
@@ -147,13 +165,13 @@ The source pins inspected for this baseline are:
 From the external `src/brave` directory:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+SISO_LIMITS=local=4 pnpm run build Debug --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29
 ```
 
 Use a release build for performance evidence:
 
 ```sh
-SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+SISO_LIMITS=local=4 pnpm run build Release --target_os=android --target_arch=x64 --target_android_output_format=apk --gn=android_static_analysis:on --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29
 ```
 
 The Debug command completed native/Java compilation and APK packaging. Use `SISO_LIMITS=local=4` to limit local execution on this 30 GiB builder. **The pinned Brave wrapper consumes `--ninja=j:N` but applies its Siso job limit only when remote execution is enabled** (`build/commands/lib/config.ts`, options parsing and `useRemoteExec` environment block). Our original `--ninja=j:8` therefore did not enforce eight local jobs. The current output directory is `src/out/android_Debug`; do not assume the architecture is part of that default directory name. The release command has not run. Use the exact prerequisite guidance for the pinned release in [Brave's Android build documentation](https://github.com/brave/brave-browser/wiki/Android-Development-Environment).
@@ -188,7 +206,7 @@ systemd-run --user --unit=brave-tv-baseline-j4 --service-type=exec \
     command time -v -o "$TV_BUILD_LOG.time" pnpm run build Debug \
       --target_os=android --target_arch=x64 --target_android_output_format=apk \
       --gn=android_static_analysis:on \
-      --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 \
+      --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29 \
       > "$TV_BUILD_LOG.log" 2>&1
   '
 systemctl --user show brave-tv-baseline-j4.service \

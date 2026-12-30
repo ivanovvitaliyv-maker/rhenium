@@ -1,4 +1,6 @@
-# Rhenium artwork
+> Historical asset provenance only. This file documents the retired Rhenium / Mint Orbit identity; it is not the current Brave TV artwork or design specification. Current editable artwork is `brave-tv-icon.svg` and `brave-tv-banner.svg`; see `docs/brave-tv-design-system.md`.
+
+# Archived Rhenium artwork (historical)
 
 Mint Orbit was selected by the user on 16 October 2026. `icon.svg` preserves
 that approved mark; `rhenium-monochrome.svg` is the same geometry in one color.

@@ -14,7 +14,7 @@ they do not block the next development feature.
 
 ## Scope and completion criteria
 
-Target Android TV and Google TV devices running Android 11 / API 30 or newer for this fork. The upstream Rhenium 0.1.1 prerelease is API 29; it is a reference build, not proof that this fork meets the API 30 floor. Rebuild and verify the merged manifest and native API configuration before calling the fork API 30 compliant. Validate on two physical devices: one modest device and one faster device. A standard D-pad, OK and Back remote must be enough for all core tasks; a keyboard, mouse or phone is optional.
+Target Android TV and Google TV devices running Android 10 / API 29 or newer. This is the chosen compatibility floor to retain the modern Brave/Chromium generation; Android 9 / API 28 is explicitly unsupported. The exact pinned source still requires a full build, blocking Android analysis, merged-manifest verification and Android 10 runtime acceptance before API 29 can be claimed as supported. Validate on two physical devices: one modest device and one faster device. A standard D-pad, OK and Back remote must be enough for all core tasks; a keyboard, mouse or phone is optional.
 
 The MVP includes URL/search entry, webpage interaction, a small tab switcher, bookmarks, history, private browsing, per-site Shields controls and ordinary web video playback. Reuse existing browser functionality wherever possible.
 

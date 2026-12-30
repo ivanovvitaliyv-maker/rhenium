@@ -6,21 +6,21 @@
   <p>
     <a href="#features">Features</a> ·
     <a href="#remote-controls">Remote controls</a> ·
-    <a href="#get-started">Get started</a> ·
+    <a href="#current-development-status">Current status</a> ·
     <a href="#development">Development</a> ·
     <a href="#license-and-credits">License</a>
   </p>
 </div>
 
-![Brave TV provisional Android TV banner](assets/brave-tv-banner.svg)
+![Brave TV Android TV banner](assets/brave-tv-banner.svg)
 
-Brave TV brings Brave-powered web browsing to the television, with a native interface
+Brave TV brings everyday web browsing to the television, with a native interface
 designed for a remote and a screen across the room. Search, open your favorite
 sites, switch tabs and browse pages using the D-pad. A pointer is a long press away.
 
 ## Features
 
-- **A home for your TV.** A scenic background, prominent search bar, favorites,
+- **A home for your TV.** A calm, opaque dark surface, prominent search bar, favorites,
   open-page shortcuts and clear focus states that follow system text scaling.
 - **Browse with the remote.** Jump between links, buttons and fields. Keep moving
   at the visible edge to scroll; hold OK to switch to a pointer when needed.
@@ -52,41 +52,27 @@ Moving onto a text field keeps the keyboard closed until you press OK. Native
 keyboards, dialogs and fullscreen players handle their own input and Back first.
 The menu also exposes **Jump between elements** and **Browse page**.
 
-## Get started
+## Current development status
 
-The upstream Rhenium **0.1.1** [prerelease](https://github.com/smolcars/rhenium/releases/tag/v0.1.1)
-provides reference APKs for Android TV and Google TV. Those upstream APKs declare
-Android 10 (API 29). This fork targets Android 11 (API 30) and its own independent
-release identity is not yet finalized; do not treat the upstream APKs or historical
-fork artifacts as an API 30 release.
+Brave TV is an active development fork, not a published browser release. **There
+is no installable Brave TV APK yet.** Upstream Rhenium is a separate project; its APKs are not Brave TV builds.
 
-| Android system ABI | Download |
-| --- | --- |
-| 32-bit ARM (`armeabi-v7a`) | [ARM32 APK](https://github.com/smolcars/rhenium/releases/download/v0.1.1/rhenium-0.1.1-arm.apk) |
-| 64-bit ARM (`arm64-v8a`) | [ARM64 APK](https://github.com/smolcars/rhenium/releases/download/v0.1.1/rhenium-0.1.1-arm64.apk) |
+The current source pin is Brave **1.97.59** with Chromium **155.0.8059.85**.
+The intended minimum is Android 10 (API 29); Android 9 (API 28) is not a target
+because we are keeping the modern Chromium generation. API 29 remains a build
+gate until the exact pinned source produces an APK whose GN settings and merged
+manifest both confirm that minimum.
 
-Choose your TV's Android system ABI; a 64-bit processor can run a 32-bit system.
-The upstream APKs use the upstream Google Play app-signing identity. The release includes
-[SHA-256 checksums](https://github.com/smolcars/rhenium/releases/download/v0.1.1/SHA256SUMS)
-and verification records. The Play Store listing is not publicly available yet.
+ARM32, ARM64 and x86-64 are planned build targets. Device compatibility,
+including 4K/HDR and hardware media decoding, must be verified per device and
+is not implied by the source configuration. App ID, release signing and
+distribution are still to be finalized independently of official Brave.
 
-The ARM32 release has passed launch, native Home and remote navigation, foreground
-website microphone access, background downloads/playback, Shields on/off and a
-signed-filter update check on an Android 14 Chromecast.
-An Android 16 x86-64 emulator is used for development. ARM64 hardware, 16 KB
-runtime and broader streaming/DRM compatibility remain unverified. Website
-microphones work while Rhenium is open; background microphone capture is unsupported.
-
-For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
-
-```sh
-adb -s DEVICE_SERIAL install -r --user 0 /path/to/rhenium-0.1.1-arm.apk
-```
-
-Open **Brave TV** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
-its independent application ID or signing key. Earlier `com.brave.browser_default`
-development installs are separate apps and their browser data is not automatically
-migrated. Development build outputs retain their existing internal filenames.
+Follow [development and build status](docs/build.md), the
+[TV-native checklist](docs/tv-native-checklist.md) and the
+[Android 10 compatibility review](docs/android-10-compatibility.md) ·
+[upstream security-update process](docs/upstream-security-updates.md) ·
+[Brave 1.101.68 assessment](docs/upstream-v1.101.68-assessment.md).
 
 ### Connect your phone
 
@@ -94,8 +80,9 @@ migrated. Development build outputs retain their existing internal filenames.
 2. Open the **Phone** icon on Home and scan the QR code or use the manual pairing option.
 3. Approve the connection on the TV. Use **Disconnect** in Phone when finished.
 
-The phone connection currently uses **unencrypted local HTTP**. Use a trusted
-network and avoid sending passwords or sensitive text through it. Private
+The phone connection is a development feature and currently uses **unencrypted
+local HTTP**. It is not suitable for passwords or sensitive text and must be
+replaced with an authenticated encrypted transport before public release. Private
 browsing does not make your activity anonymous to websites or your network provider.
 
 ## Development
@@ -125,7 +112,7 @@ Build for an x86-64 Android TV emulator:
 SISO_LIMITS=local=4 pnpm run build Debug \
   --target_os=android --target_arch=x64 --target_android_output_format=apk \
   --gn=android_static_analysis:on \
-  --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30
+  --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29
 ```
 
 For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configuration:
@@ -133,10 +120,10 @@ For the tested 32-bit ARM Chromecast, use the optimized, non-debuggable configur
 ```sh
 SISO_LIMITS=local=4 pnpm run build Static \
   --target_os=android --target_arch=arm --target_android_output_format=apk \
-  --gn=android_static_analysis:on --gn=default_min_sdk_version:30 --gn=android_ndk_api_level:30 --gn=symbol_level:0 --gn=debuggable_apks:false
+  --gn=android_static_analysis:on --gn=default_min_sdk_version:29 --gn=android_ndk_api_level:29 --gn=symbol_level:0 --gn=debuggable_apks:false
 ```
 
-For 64-bit ARM devices, use `--target_arch=arm64` with the same API 30 GN
+For 64-bit ARM devices, use `--target_arch=arm64` with the same API 29 GN
 arguments. ARM64 and x86-64 physical TV acceptance are still separate test gates.
 Choose the target for your device's ABI. These commands produce
 `src/out/android_Debug/apks/BraveMonox64.apk` and
@@ -164,8 +151,8 @@ device tests verify the actual browser.
 
 ## Contributing
 
-Read the [Rhenium Privacy Policy](docs/privacy-policy.md) for browser data,
-network requests, phone controls and privacy contact details.
+Read the [development privacy notes](docs/privacy-policy.md). They are not a
+published privacy policy; release contact details and final data-flow review are pending.
 
 [Report a bug or suggest a feature](https://github.com/ivanovvitaliyv-maker/rhenium/issues).
 For bugs, include the TV model, Android version, browser source/build revision,
@@ -178,17 +165,18 @@ screenshots for UI changes, including enlarged system text. Original contributio
 use MPL 2.0; preserve existing license headers and third-party notices.
 
 Useful references: [build guide](docs/build.md) · [emulator setup](docs/emulator.md) ·
-[device testing](docs/device-tests.md) · [Brave TV Material 3 design system](docs/brave-tv-design-system.md) · [legacy Rhenium Ambient design](DESIGN.md) ·
-[current branding and hardware evidence](docs/rhenium-branding-evidence.md).
+[device testing](docs/device-tests.md) · [Brave TV Material 3 design system](docs/brave-tv-design-system.md) ·
+[upstream security-update process](docs/upstream-security-updates.md).
 
 ## License and credits
 
-Unless otherwise noted, Rhenium's original code, documentation and artwork are
+Unless otherwise noted, the project's original code, documentation and artwork are
 licensed under the **[Mozilla Public License 2.0](LICENSE)**, matching Brave Core.
 Existing upstream and third-party materials retain their own licenses and notices;
 see [NOTICE.md](NOTICE.md) for scope and attribution.
 
-Rhenium is an independent project built on [Brave](https://github.com/brave/brave-core)
-and [Chromium](https://www.chromium.org/). Thanks to their open-source contributors.
-Home photography is by [Luca Bravo / Unsplash](https://unsplash.com/photos/brown-wooden-boat-moving-towards-the-mountain-O453M2Liufs).
-The Mint Orbit logo and editable artwork are in [`assets/`](assets/rhenium-artwork.md).
+Brave TV is an independent project built on [Brave](https://github.com/brave/brave-core)
+and [Chromium](https://www.chromium.org/). It is not an official Brave release; the
+product name and branding remain provisional pending trademark review. Thanks to
+their open-source contributors.
+The editable Brave TV icon and banner masters are in [`assets/`](assets/); design tokens and native resource guidance are documented in the [Brave TV visual system](docs/brave-tv-design-system.md).
