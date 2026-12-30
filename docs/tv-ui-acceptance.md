@@ -1,3 +1,26 @@
+# Current source-only TV regression gate — 30 December 2026
+
+The current Brave TV source commit is
+`668aee89a25084f703cfa54df302686fc933b463` on `tv-development`.
+The GitHub-hosted [TV UI resource validation workflow](https://github.com/ivanovvitaliyv-maker/brave-tv-core/actions/workflows/tv-ui-validation.yml)
+passes on this commit. It compiles the production `TvRemoteInput.java` and
+host contract suite with Java 21, executes **12 remote-input regression cases**,
+validates TV launcher/branding XML and checks the Leanback launcher contract,
+then compiles the native TV vector resources with Android `aapt2`.
+
+The expanded remote suite covers element-mode D-pad selection, pointer clamping
+and click, long-OK mode switching, edge-scroll grace timing, interrupted
+key-repeat handling, Back to native controls, canceled OK presses, Back during
+a pending OK gesture, viewport resize/reclamping, scroll-mode D-pad behavior,
+viewport loss recovery and repeat-driven long-OK behavior.
+
+This is source-level regression evidence only. The Android instrumentation
+suite, complete Chromium build, merged manifest/API 29 check and physical-TV
+acceptance have not run against this exact commit. The historical evidence
+below remains tied to its named older source revisions and artifacts.
+
+---
+
 # TV UI emulator acceptance index
 
 Source `1c9f71646ab5fa50ac91b50b304756435dd8ea13`, 12 October 2026.
