@@ -47,10 +47,12 @@ jobs:
             /android/java/res/drawable-television-v26 \
             /android/java/res/drawable-television-v33 \
             /android/java/res/drawable-television-v33 \
+            /android/java/res/drawable-television-v33 \
             /android/java/brave-res/drawable/brave_tv_banner.xml \
             /android/java/brave-res/drawable/brave_tv_icon.xml \
             /android/java/brave-res/drawable/brave_tv_logo.xml \
             /android/java/brave-res/drawable/brave_tv_logo_monochrome.xml \
+            /android/java/org/chromium/chrome/browser/tv/TvBrowserControls.java \
             /android/java/org/chromium/chrome/browser/tv/TvRemoteInput.java \
             /android/java/org/chromium/chrome/browser/tv/TvRemoteSession.java \
             /tools/tv/remote-tests/TvRemoteSessionTest.java
