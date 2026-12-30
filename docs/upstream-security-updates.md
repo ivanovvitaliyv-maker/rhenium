@@ -40,6 +40,8 @@ Official references: [Brave release history](https://versions.brave.com/history/
 
 ## Candidate-specific security assessment — Brave 1.101.68
 
+See the [detailed source and toolchain assessment](upstream-v1.101.68-assessment.md), including the verified tag objects, exact ancestry comparison, partial path-overlap scan and required Node/pnpm upgrade.
+
 The official stable Brave 1.101.68 release (22 December 2026) pins Chromium
 159.0.8154.113 and provides Android APK assets. Its signed Brave Core tag
 resolves to commit `7f787fb072e48b9d49afea29a657e411b96e5d10`; GitHub reports
@@ -47,6 +49,10 @@ the tag signature as valid. The prior `v1.101.67` tag resolves to
 `a61ae2c6f75a853994d21e1b313acdfa2565f8fd` and uses the same Chromium
 revision. The .68 tag is four commits ahead of .67 and contains additional
 changes across Shields/element-picker and Speedreader code, among other files.
+The candidate requires Node `>=26.13.1 <27.0.0` and pnpm `>=11.28.11`; the
+current Nix shell is Node 24, so its toolchain must be upgraded before adoption.
+The current pinned TV source still requires Node 24 and remains compatible with
+the existing Nix environment.
 The current TV branch (`c8a6c0d`) is 567 commits ahead and 2,090 commits behind
 that official tag, from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`.
 A clean assessment branch `upstream/v1.101.68-assessment` has been created at
