@@ -9,7 +9,7 @@ upstream source revision, then validated before its project pin moves.
 
 The current source baseline is Brave **1.97.59** / Chromium
 **155.0.8059.85**. The parent pins TV source commit
-`b17d60a942e62ec17a6199cf511e0f93a0b999b1`; `upstream.json` records the
+`668aee89a25084f703cfa54df302686fc933b463`; `upstream.json` records the
 matching Brave ancestry anchor and Chromium version.
 
 ## Monitoring
