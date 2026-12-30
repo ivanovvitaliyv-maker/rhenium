@@ -18,7 +18,7 @@ References:
 - Brave: `v1.97.59`
 - Brave Core ancestry anchor: `c7357bfd2a76c2467ba1ae62593a81ae92c05205`
 - Chromium: `155.0.8059.85`
-- TV source commit: `2c69ec18105285760a0d318d44adb0e9c3d3f05f` (`tv-development`)
+- TV source commit: `c8a6c0d0377610148bc27230a1b8032c58cac1b7` (`tv-development`)
 - Lock file: [`upstream.json`](../upstream.json)
 - Parent source pointer: `brave/` submodule gitlink must match the source commit above.
 
