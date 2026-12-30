@@ -6,7 +6,7 @@
 
 - Parent project: `ivanovvitaliyv-maker/rhenium`.
 - Owned Brave source fork: `ivanovvitaliyv-maker/brave-tv-core`, branch `tv-development`.
-- Current parent `brave/` submodule gitlink: `b17d60a942e62ec17a6199cf511e0f93a0b999b1`.
+- Current parent `brave/` submodule gitlink: `668aee89a25084f703cfa54df302686fc933b463`.
 - Current source lock: Brave `v1.97.59`, Brave Core commit `c7357bfd2a76c2467ba1ae62593a81ae92c05205`, Chromium `155.0.8059.85`.
 - The source package reports Brave `1.97.59` and Chromium `155.0.8059.85`; these match `upstream.json`.
 - Intended Android floor: API 29 / Android 10. Android 9 / API 28 is deliberately excluded to retain the modern Chromium line.
@@ -27,7 +27,7 @@ Official references:
 - [Brave release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)
 - [Chromium security announcements](https://chromereleases.googleblog.com/)
 
-The earlier 28 December comparison used source commit `d29273e`, not the current `b17d60a` source pin. Its old divergence counts are superseded and must not be reused as current evidence. Recompute ancestry and path overlap from the exact current source head before selecting an integration strategy.
+The 30 December comparison against Brave `v1.101.68` reports a diverged history from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`: the current TV branch is 561 commits ahead and 2,090 commits behind the official stable tag. This is a large integration, not a routine version bump. Recompute the comparison if either branch moves before the refresh begins.
 
 ## Security-update policy
 
