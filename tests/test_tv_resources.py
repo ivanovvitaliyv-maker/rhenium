@@ -70,6 +70,30 @@ class TvResourceContractTests(unittest.TestCase):
         self.assertEqual(banner.attrib[ANDROID + "viewportWidth"], "320")
         self.assertEqual(banner.attrib[ANDROID + "viewportHeight"], "180")
 
+    def test_android_remote_adapter_preserves_key_event_semantics(self) -> None:
+        controls = (
+            TV / "org/chromium/chrome/browser/tv/TvBrowserControls.java"
+        ).read_text()
+        for key in (
+            "KEYCODE_DPAD_UP",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_LEFT",
+            "KEYCODE_DPAD_RIGHT",
+            "KEYCODE_DPAD_CENTER",
+            "KEYCODE_ENTER",
+        ):
+            self.assertIn(key, controls)
+        for event in (
+            "event.getRepeatCount()",
+            "event.isCanceled()",
+            "event.getEventTime()",
+            "KeyEvent.ACTION_DOWN",
+            "KeyEvent.ACTION_UP",
+        ):
+            self.assertIn(event, controls)
+        self.assertIn("mInput.onKey(", controls)
+        self.assertIn("if (!exitPageFullscreen() && !mInput.back()) showControls();", controls)
+
     def test_api_29_build_floor_and_source_lock_stay_aligned(self) -> None:
         workflow = (ROOT / ".github/workflows/android-build.yml").read_text()
         self.assertIn("--gn=default_min_sdk_version:29", workflow)
