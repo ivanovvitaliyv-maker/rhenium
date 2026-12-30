@@ -50,6 +50,9 @@ jobs:
             /android/java/brave-res/drawable/brave_tv_icon.xml \
             /android/java/brave-res/drawable/brave_tv_logo.xml \
             /android/java/brave-res/drawable/brave_tv_logo_monochrome.xml \
+            /android/java/org/chromium/chrome/browser/tv/presentation/TvPresentation.kt \
+            /android/java/javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java \
+            /android/java/javatests/org/chromium/chrome/browser/tv/TvStartupTest.java \
             /android/java/org/chromium/chrome/browser/tv/TvBrowserControls.java \
             /android/java/org/chromium/chrome/browser/tv/presentation/TvPresentation.kt \
             /android/javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java \
