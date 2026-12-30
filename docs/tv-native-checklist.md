@@ -1,5 +1,7 @@
 # TV-native development checklist
 
+> **Historical snapshot:** this checklist records the earlier Rhenium/Ambient prototype and its October 2026 backlog. It is not the current Brave TV product specification or release checklist. Current branding is provisional Brave TV; see [README](../README.md), [TV design system](brave-tv-design-system.md), [Android 10 compatibility review](android-10-compatibility.md), and [upstream security-update process](upstream-security-updates.md) for current direction and gates.
+
 Execution order: plan the slice in [engineering-plan.md](engineering-plan.md), implement direct source changes, run focused checks and the cached emulator build, review only the latest implementation commit, then commit evidence and push `master`. Record failed or partial checks honestly. Physical testing requires later user authorization.
 
 ## Current priority (user direction, 12 October)
