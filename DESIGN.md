@@ -1,6 +1,6 @@
 ---
-name: Rhenium Ambient
-description: Scenic native Android TV surfaces with forest tones and unmistakable remote focus.
+name: Archived Rhenium Ambient
+description: Historical Rhenium design tokens; not the current Brave TV Material 3 visual system.
 colors:
   pale-mint: "#DCEBDC"
   brand-teal: "#3D7B6B"
