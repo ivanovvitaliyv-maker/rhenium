@@ -113,7 +113,7 @@ class TvResourceContractTests(unittest.TestCase):
                       "ViewCompositionStrategy.DisposeOnDetachedFromWindowOrReleasedFromPool"):
             self.assertIn(token, presentation)
 
-        navigation = (TV / "javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java").read_text()
+        navigation = (ROOT / "brave/android/javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java").read_text()
         for token in ("narrowHomeShortcutsKeepFocusAndCallbacks",
                       "narrowControlsUpdateAndBackRetainInvokerFocus",
                       "menuIconsAndLongLabelsKeepUniformTargets",
@@ -123,7 +123,7 @@ class TvResourceContractTests(unittest.TestCase):
                       "pressDPadLeft", "pressDPadCenter", "pressBack"):
             self.assertIn(token, navigation)
 
-        startup = (TV / "javatests/org/chromium/chrome/browser/tv/TvStartupTest.java").read_text()
+        startup = (ROOT / "brave/android/javatests/org/chromium/chrome/browser/tv/TvStartupTest.java").read_text()
         self.assertIn("homeLaunchNeverPaintsMobileToolbar", startup)
         self.assertIn("assertFalse(", startup)
         self.assertIn("exposed.get()", startup)
