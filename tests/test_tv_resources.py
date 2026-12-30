@@ -59,7 +59,7 @@ class TvResourceContractTests(unittest.TestCase):
     def test_public_readme_does_not_link_an_upstream_rhenium_apk(self) -> None:
         readme = (ROOT / "README.md").read_text()
         self.assertIn("Brave TV (provisional)", readme)
-        self.assertIn("There is no installable Brave TV APK yet.", readme)
+        self.assertIn("There is no installable Brave TV APK yet.", " ".join(readme.split()))
         self.assertNotIn("github.com/smolcars/rhenium/releases", readme)
         self.assertNotIn("rhenium-0.1.1", readme)
 
