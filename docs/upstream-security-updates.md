@@ -38,6 +38,36 @@ Official references: [Brave release history](https://versions.brave.com/history/
 [Brave Browser releases](https://github.com/brave/brave-browser/releases),
 [Chromium security announcements](https://chromereleases.googleblog.com/).
 
+## Candidate-specific security assessment — Brave 1.101.68
+
+The official stable Brave 1.101.68 release (22 December 2026) pins Chromium
+159.0.8154.113 and provides Android APK assets. Its signed Brave Core tag
+resolves to commit `7f787fb072e48b9d49afea29a657e411b96e5d10`; GitHub reports
+the tag signature as valid. The prior `v1.101.67` tag resolves to
+`a61ae2c6f75a853994d21e1b313acdfa2565f8fd` and uses the same Chromium
+revision. The .68 tag is four commits ahead of .67 and contains additional
+changes across Shields/element-picker and Speedreader code, among other files.
+
+The Chrome/Chromium 159 stable update on 17 December lists 16 security fixes,
+including critical `CVE-2026-155242` (FileAPI use-after-free) and high
+`CVE-2026-155243` (XML use-after-free). Chrome's Android 159 release states
+that it receives the same security fixes as the corresponding desktop release.
+Brave 1.101.68 also lists two Brave-specific security changes: rejecting
+JavaScript rules from the element picker, and preventing Speedreader from
+showing content from the wrong origin after a service-worker redirect.
+
+This makes .68 a high-priority assessment candidate. It does **not** prove
+that every advisory affects this TV fork or that any fix is present in the
+current pinned source. Confirm the affected Android code paths, merge the
+verified source tag, inspect the resulting source and patch set, and only then
+claim the fixes are integrated.
+
+Official evidence:
+- [Brave 1.101.68 release notes](https://brave.com/latest/)
+- [Brave 1.101.68 GitHub release and Android assets](https://github.com/brave/brave-browser/releases/tag/v1.101.68)
+- [Chrome 159 stable security update](https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html)
+- [Chrome for Android 159 update](https://chromereleases.googleblog.com/2026/12/)
+
 ## Source refresh procedure
 
 1. Preserve the current `tv-development` branch and parent submodule gitlink

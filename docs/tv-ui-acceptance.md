@@ -1,9 +1,9 @@
 # Current source-only TV regression gate — 30 December 2026
 
 The current Brave TV source commit is
-`668aee89a25084f703cfa54df302686fc933b463` on `tv-development`.
+`c8a6c0d0377610148bc27230a1b8032c58cac1b7` on `tv-development`.
 The GitHub-hosted [TV UI resource validation workflow](https://github.com/ivanovvitaliyv-maker/brave-tv-core/actions/workflows/tv-ui-validation.yml)
-passes on this commit. It compiles the production `TvRemoteInput.java` and
+passes on this commit (source workflow run [#32](https://github.com/ivanovvitaliyv-maker/brave-tv-core/actions/runs/52749851369)). It compiles the production `TvRemoteInput.java` and
 host contract suite with Java 21, executes **12 remote-input regression cases**,
 validates TV launcher/branding XML and checks the Leanback launcher contract,
 then compiles the native TV vector resources with Android `aapt2`.

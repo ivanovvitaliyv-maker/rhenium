@@ -16,7 +16,7 @@ Keep the known-good source pin unchanged while preparing a separate refresh. Nev
 
 ## Upstream release watch
 
-The official Brave release history currently lists stable `1.101.68` dated 22 December 2026, paired with Chromium `159.0.8154.113`. Brave's Android release notes list `1.101.67` on 18 December with the same Chromium revision. This is the next stable candidate to assess, not an instruction to merge it.
+The official Brave release channel lists stable `1.101.68` (22 December 2026), paired with Chromium `159.0.8154.113`; the GitHub release includes Android APK assets. Its signed Brave Core tag resolves to `7f787fb072e48b9d49afea29a657e411b96e5d10`. The `1.101.67` tag is the preceding Android release and uses the same Chromium revision. `1.101.68` is the candidate to assess, not an instruction to merge it.
 
 The `1.102` line is prerelease at this audit date (for example `1.102.73`, Chromium `160.0.8195.60`, dated 29 December). Do not use Beta or Nightly as the production pin simply because it has a higher version number.
 
@@ -27,7 +27,7 @@ Official references:
 - [Brave release schedule](https://github.com/brave/brave-browser/wiki/Brave-Release-Schedule)
 - [Chromium security announcements](https://chromereleases.googleblog.com/)
 
-The 30 December comparison against Brave `v1.101.68` reports a diverged history from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`: the current TV branch is 561 commits ahead and 2,090 commits behind the official stable tag. This is a large integration, not a routine version bump. Recompute the comparison if either branch moves before the refresh begins.
+The 30 December comparison against Brave Core `v1.101.68` reports a diverged history from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`: the current TV branch is 567 commits ahead and 2,090 commits behind the official stable tag. The official `v1.101.68` tag signature verifies as valid. This is a large integration, not a routine version bump. Recompute the comparison if either branch moves before the refresh begins.
 
 ## Security-update policy
 
