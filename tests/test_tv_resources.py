@@ -94,6 +94,18 @@ class TvResourceContractTests(unittest.TestCase):
         self.assertIn("mInput.onKey(", controls)
         self.assertIn("if (!exitPageFullscreen() && !mInput.back()) showControls();", controls)
 
+    def test_current_source_toolchain_matches_the_nix_shell(self) -> None:
+        package = json.loads((ROOT / "brave/package.json").read_text())
+        engines = package["devEngines"]
+        node_requirement = engines["runtime"]["version"]
+        pnpm_requirement = engines["packageManager"]["version"]
+        flake = (ROOT / "flake.nix").read_text()
+
+        self.assertEqual(node_requirement, ">=24.16.0 <25.0.0")
+        self.assertEqual(pnpm_requirement, ">=11.11.0")
+        self.assertIn("nodejs_24", flake)
+        self.assertIn("(pnpm.override { nodejs-slim = nodejs_24; })", flake)
+
     def test_api_29_build_floor_and_source_lock_stay_aligned(self) -> None:
         workflow = (ROOT / ".github/workflows/android-build.yml").read_text()
         self.assertIn("--gn=default_min_sdk_version:29", workflow)
