@@ -41,6 +41,7 @@ jobs:
           git -C brave fetch --depth=1 --filter=blob:none origin "$source_sha"
           git -C brave sparse-checkout init --no-cone
           git -C brave sparse-checkout set --no-cone \
+            /package.json \
             /android/java/AndroidManifest.xml \
             /android/java/res/values-television \
             /android/java/res/drawable-television-v26 \
