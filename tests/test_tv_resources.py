@@ -56,6 +56,13 @@ class TvResourceContractTests(unittest.TestCase):
         self.assertIsNotNone(modern_adaptive.find("foreground"))
         self.assertIsNotNone(modern_adaptive.find("monochrome"))
 
+    def test_public_readme_does_not_link_an_upstream_rhenium_apk(self) -> None:
+        readme = (ROOT / "README.md").read_text()
+        self.assertIn("Brave TV (provisional)", readme)
+        self.assertIn("There is no installable Brave TV APK yet.", readme)
+        self.assertNotIn("github.com/smolcars/rhenium/releases", readme)
+        self.assertNotIn("rhenium-0.1.1", readme)
+
     def test_tv_banner_keeps_the_16_by_9_contract(self) -> None:
         banner = ET.parse(TV / "brave-res/drawable/brave_tv_banner.xml").getroot()
         self.assertEqual(banner.attrib[ANDROID + "width"], "160dp")
