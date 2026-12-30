@@ -1,28 +1,44 @@
-# Building Brave for Android with Nix
+# Building Brave TV for Android with Nix
 
 ## Current status
 
-Direct-source fork baseline `1a296306374e88237d6e3967ba967f8f0802458b` builds from the retained x64 cache in **4m07.92s**, with blocking Android analysis, four jobs and 18/22 GiB memory limits (`brave-tv-fork-x64-j4.service`, exit 0). The APK is preserved at `~/.cache/brave-tv/artifacts/tv-fork-v1.97.56-x64-debug-20261009/BraveMonox64.apk`: 853,917,577 bytes, SHA-256 `d21d0c5680f521f0dab43be220e4f80b807abeb557f612e51088d64d365cf363`. Signature verification and emulator update installation passed. The artifact contains GN arguments and source/project provenance; logs use `~/.cache/brave-tv/logs/build-fork-x64-20261009.{log,time}`. Fourteen project tests, strict mypy and Nix flake checks passed. No source/cache reset or dependency reinitialization was needed.
+The current parent-project source pin is Brave TV source commit
+`b17d60a942e62ec17a6199cf511e0f93a0b999b1` on `tv-development`.
+Its source lock is Brave `v1.97.59`, commit
+`c7357bfd2a76c2467ba1ae62593a81ae92c05205`, with Chromium
+`155.0.8059.85`. The authoritative values are in
+[`upstream.json`](../upstream.json); the parent repository pins the exact
+source through its `brave/` submodule gitlink.
 
-The unmodified Brave x64 Debug APK built successfully at 03:17 EDT on 9 October 2026. Its signature was verified and a separate baseline copy preserved before applying the [TV input patch](tv-prototype.md). The TV prototype completed at 06:25 EDT, including blocking Android static analysis. A subsequent onboarding focus correction rebuilt in 3m33s using the same compilation cache and passed its Android TV emulator regression. Both [prototype artifacts and provenance](tv-prototype.md#completed-prototype-artifact) are preserved separately. See [device evidence](device-tests.md#emulator-run-9-october-2026) for the exact runtime coverage; physical-TV acceptance remains open. The initial machine crash and resource-limit recovery are documented below.
+Hosted project checks and TV resource validation are available, but **no APK
+has been built from this exact source pin**. The full Chromium build requires a
+persistent high-memory Linux builder. The current Android build workflow has
+not received a job from its required self-hosted runner. Consequently, API 29,
+all three ABI outputs, and device compatibility remain unverified.
 
-Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool versions are locked by [`flake.lock`](../flake.lock). The engineering plan is in [`engineering-plan.md`](engineering-plan.md).
+The earlier 2026 build and emulator artifacts described in this document are
+historical evidence for older source revisions. They are not evidence that the
+current `b17d60a` source builds or runs. Preserve them for comparison; do not
+reuse their APKs as current Brave TV releases.
+
+Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool
+versions are locked by [`flake.lock`](../flake.lock). The engineering plan is
+in [`engineering-plan.md`](engineering-plan.md).
 
 ## Current source pin and rebuild gate
 
 The current parent-project `brave/` gitlink is
-`d29273ea6c5949cf82e8cc32e3bff9b869b4ff38` on the owned
-`tv-development` branch. It includes the Brave `v1.97.59` update
-(`c7357bfd2a76c2467ba1ae62593a81ae92c05205`) and Chromium
-`155.0.8059.85`, as recorded in `upstream.json`.
+`b17d60a942e62ec17a6199cf511e0f93a0b999b1` on the owned
+`tv-development` branch. It matches the Brave `v1.97.59` commit
+`c7357bfd2a76c2467ba1ae62593a81ae92c05205` and Chromium
+`155.0.8059.85` recorded in `upstream.json`.
 
-The historical ARM32/x64 APK evidence later in this document and in
-`tv-package-reduction-evidence.md` is from the earlier Brave `v1.97.56` /
-Chromium `155.0.8059.40` source line. It is not a build or device-acceptance
-result for the current `d29273e` source pin. No current-pin APK is recorded
-here. Rebuild from the exact current gitlink, then repeat blocking Android
-analysis, ABI/manifest checks and the required emulator/device smoke tests
-before treating the updated engine as a release candidate.
+A fresh build from this exact gitlink must pass blocking Android analysis,
+confirm the generated GN values and merged APK minSdkVersion at API 29, and
+verify the expected ABI before it can be treated as a build candidate. Then
+run the matching emulator and physical-device acceptance checks. Older APK
+evidence elsewhere in this document remains historical and must not be
+relabeled as current-pin evidence.
 
 ## Optional products in Android builds
 
@@ -41,12 +57,12 @@ packaging and release signing are separate work.
 
 ## Android 10 / API 29 minimum target
 
-The upstream Rhenium 0.1.1 APK declares API 29. This fork retains the modern
-pinned Brave/Chromium engine and targets Android 10 (API 29), rather than
-maintaining an unnecessary API 30 floor. Android 9 (API 28) is not supported by
-the current Chromium generation. The exact pinned source, GN configuration and
-NDK inputs must still be verified by a clean current-pin build; changing only
-the manifest is not sufficient.
+This fork retains the modern pinned Brave/Chromium engine and intends to target
+Android 10 (API 29). Android 9 (API 28) is not supported by the current
+Chromium generation. The exact pinned source, GN configuration and NDK inputs
+must still be verified by a clean current-pin build; changing only the manifest
+is not sufficient. The upstream Rhenium APK is a separate application and is
+not evidence of this fork's compatibility.
 
 For new builds, set both the Java/manifest minimum and native NDK API to 29
 in GN. Apply these arguments to Debug, Static and Release builds:
