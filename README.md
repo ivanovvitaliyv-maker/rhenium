@@ -52,42 +52,26 @@ Moving onto a text field keeps the keyboard closed until you press OK. Native
 keyboards, dialogs and fullscreen players handle their own input and Back first.
 The menu also exposes **Jump between elements** and **Browse page**.
 
-## Get started
+## Current development status
 
-The upstream Rhenium **0.1.1** [prerelease](https://github.com/smolcars/rhenium/releases/tag/v0.1.1)
-provides reference APKs for Android TV and Google TV. Those upstream APKs declare
-Android 10 (API 29). This fork now targets Android 10 (API 29) with the pinned
-modern Brave/Chromium source. The current source still requires a fresh build and
-manifest verification before an API 29 APK can be claimed. Its independent release
-identity is not yet finalized.
+Brave TV is an active development fork, not a published browser release. **There
+is no installable Brave TV APK yet.** Do not use the upstream Rhenium APK links
+or assume an upstream Rhenium installation is this project.
 
-| Android system ABI | Download |
-| --- | --- |
-| 32-bit ARM (`armeabi-v7a`) | [ARM32 APK](https://github.com/smolcars/rhenium/releases/download/v0.1.1/rhenium-0.1.1-arm.apk) |
-| 64-bit ARM (`arm64-v8a`) | [ARM64 APK](https://github.com/smolcars/rhenium/releases/download/v0.1.1/rhenium-0.1.1-arm64.apk) |
+The current source pin is Brave **1.97.59** with Chromium **155.0.8059.85**.
+The intended minimum is Android 10 (API 29); Android 9 (API 28) is not a target
+because we are keeping the modern Chromium generation. API 29 remains a build
+gate until the exact pinned source produces an APK whose GN settings and merged
+manifest both confirm that minimum.
 
-Choose your TV's Android system ABI; a 64-bit processor can run a 32-bit system.
-The upstream APKs use the upstream Google Play app-signing identity. The release includes
-[SHA-256 checksums](https://github.com/smolcars/rhenium/releases/download/v0.1.1/SHA256SUMS)
-and verification records. The Play Store listing is not publicly available yet.
+ARM32, ARM64 and x86-64 are planned build targets. Device compatibility,
+including 4K/HDR and hardware media decoding, must be verified per device and
+is not implied by the source configuration. App ID, release signing and
+distribution are still to be finalized independently of official Brave.
 
-The ARM32 release has passed launch, native Home and remote navigation, foreground
-website microphone access, background downloads/playback, Shields on/off and a
-signed-filter update check on an Android 14 Chromecast.
-An Android 16 x86-64 emulator is used for development. ARM64 hardware, 16 KB
-runtime and broader streaming/DRM compatibility remain unverified. Website
-microphones work while Brave TV is open; background microphone capture is unsupported.
-
-For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
-
-```sh
-adb -s DEVICE_SERIAL install -r --user 0 /path/to/rhenium-0.1.1-arm.apk
-```
-
-Open **Brave TV** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
-its independent application ID or signing key. Earlier `com.brave.browser_default`
-development installs are separate apps and their browser data is not automatically
-migrated. Development build outputs retain their existing internal filenames.
+Follow [development and build status](docs/build.md), the
+[TV-native checklist](docs/tv-native-checklist.md) and the
+[upstream security-update process](docs/upstream-security-updates.md).
 
 ### Connect your phone
 
@@ -95,8 +79,9 @@ migrated. Development build outputs retain their existing internal filenames.
 2. Open the **Phone** icon on Home and scan the QR code or use the manual pairing option.
 3. Approve the connection on the TV. Use **Disconnect** in Phone when finished.
 
-The phone connection currently uses **unencrypted local HTTP**. Use a trusted
-network and avoid sending passwords or sensitive text through it. Private
+The phone connection is a development feature and currently uses **unencrypted
+local HTTP**. It is not suitable for passwords or sensitive text and must be
+replaced with an authenticated encrypted transport before public release. Private
 browsing does not make your activity anonymous to websites or your network provider.
 
 ## Development
@@ -179,8 +164,8 @@ screenshots for UI changes, including enlarged system text. Original contributio
 use MPL 2.0; preserve existing license headers and third-party notices.
 
 Useful references: [build guide](docs/build.md) · [emulator setup](docs/emulator.md) ·
-[device testing](docs/device-tests.md) · [Brave TV Material 3 design system](docs/brave-tv-design-system.md) · [legacy Rhenium Ambient design](DESIGN.md) ·
-[current branding and hardware evidence](docs/rhenium-branding-evidence.md).
+[device testing](docs/device-tests.md) · [Brave TV Material 3 design system](docs/brave-tv-design-system.md) ·
+[upstream security-update process](docs/upstream-security-updates.md).
 
 ## License and credits
 
