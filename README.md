@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="assets/icon.svg" width="112" height="112" alt="Rhenium Mint Orbit logo">
-  <h1>Rhenium</h1>
+  <img src="assets/brave-tv-icon.svg" width="112" height="112" alt="Rhenium Mint Orbit logo">
+  <h1>Brave TV (provisional)</h1>
   <p><strong>A simple browser with ad blocking and private browsing.</strong></p>
   <p>Built for Android TV and Google TV. Powered by Brave and Chromium.</p>
   <p>
@@ -12,15 +12,15 @@
   </p>
 </div>
 
-![Rhenium running on a Chromecast: scenic Home, Mint Orbit logo, search, favorites and browser navigation](.impeccable/review/rhenium-branding/tv-final-home.png)
+![Brave TV Android TV banner](assets/brave-tv-banner.svg)
 
-Rhenium brings everyday web browsing to the television, with a native interface
+Brave TV brings everyday web browsing to the television, with a native interface
 designed for a remote and a screen across the room. Search, open your favorite
 sites, switch tabs and browse pages using the D-pad. A pointer is a long press away.
 
 ## Features
 
-- **A home for your TV.** A scenic background, prominent search bar, favorites,
+- **A home for your TV.** A calm, opaque dark surface, prominent search bar, favorites,
   open-page shortcuts and clear focus states that follow system text scaling.
 - **Browse with the remote.** Jump between links, buttons and fields. Keep moving
   at the visible edge to scroll; hold OK to switch to a pointer when needed.
@@ -76,7 +76,7 @@ website microphone access, background downloads/playback, Shields on/off and a
 signed-filter update check on an Android 14 Chromecast.
 An Android 16 x86-64 emulator is used for development. ARM64 hardware, 16 KB
 runtime and broader streaming/DRM compatibility remain unverified. Website
-microphones work while Rhenium is open; background microphone capture is unsupported.
+microphones work while Brave TV is open; background microphone capture is unsupported.
 
 For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
 
@@ -84,7 +84,7 @@ For a TV already paired with ADB, replace `DEVICE_SERIAL` and the APK path:
 adb -s DEVICE_SERIAL install -r --user 0 /path/to/rhenium-0.1.1-arm.apk
 ```
 
-Open **Rhenium** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
+Open **Brave TV** from your TV's app list. The upstream release uses `com.nitesh.rhenium`; this fork has not yet adopted
 its independent application ID or signing key. Earlier `com.brave.browser_default`
 development installs are separate apps and their browser data is not automatically
 migrated. Development build outputs retain their existing internal filenames.
@@ -165,7 +165,7 @@ device tests verify the actual browser.
 
 ## Contributing
 
-Read the [Rhenium Privacy Policy](docs/privacy-policy.md) for browser data,
+Read the [project privacy policy](docs/privacy-policy.md) for browser data,
 network requests, phone controls and privacy contact details.
 
 [Report a bug or suggest a feature](https://github.com/ivanovvitaliyv-maker/rhenium/issues).
@@ -184,12 +184,11 @@ Useful references: [build guide](docs/build.md) · [emulator setup](docs/emulato
 
 ## License and credits
 
-Unless otherwise noted, Rhenium's original code, documentation and artwork are
+Unless otherwise noted, the project's original code, documentation and artwork are
 licensed under the **[Mozilla Public License 2.0](LICENSE)**, matching Brave Core.
 Existing upstream and third-party materials retain their own licenses and notices;
 see [NOTICE.md](NOTICE.md) for scope and attribution.
 
-Rhenium is an independent project built on [Brave](https://github.com/brave/brave-core)
+Brave TV is an independent project built on [Brave](https://github.com/brave/brave-core)
 and [Chromium](https://www.chromium.org/). Thanks to their open-source contributors.
-Home photography is by [Luca Bravo / Unsplash](https://unsplash.com/photos/brown-wooden-boat-moving-towards-the-mountain-O453M2Liufs).
 The Mint Orbit logo and editable artwork are in [`assets/`](assets/rhenium-artwork.md).
