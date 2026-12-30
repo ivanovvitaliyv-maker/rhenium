@@ -19,6 +19,7 @@ class TvResourceContractTests(unittest.TestCase):
             flags=re.DOTALL,
         )
         self.assertIsNotNone(alias, "TV launcher activity alias is missing")
+        assert alias is not None
         body = alias.group("body")
         self.assertIn('android:name="org.chromium.chrome.browser.tv.TvLauncher"', body)
         self.assertIn(
@@ -34,11 +35,13 @@ class TvResourceContractTests(unittest.TestCase):
         strings = ET.parse(TV / "res/values-television/brave_strings.xml").getroot()
         app_name = strings.find("string[@name='app_name']")
         self.assertIsNotNone(app_name)
+        assert app_name is not None
         self.assertEqual((app_name.text or "").strip(), "Brave TV")
 
         drawables = ET.parse(TV / "res/values-television/brave_drawables.xml").getroot()
         launcher = drawables.find("drawable[@name='ic_launcher']")
         self.assertIsNotNone(launcher)
+        assert launcher is not None
         self.assertEqual((launcher.text or "").strip(), "@drawable/brave_tv_icon")
 
         adaptive = ET.parse(TV / "res/drawable-television-v26/ic_launcher.xml").getroot()
