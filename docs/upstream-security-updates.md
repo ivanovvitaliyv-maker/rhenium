@@ -47,6 +47,10 @@ the tag signature as valid. The prior `v1.101.67` tag resolves to
 `a61ae2c6f75a853994d21e1b313acdfa2565f8fd` and uses the same Chromium
 revision. The .68 tag is four commits ahead of .67 and contains additional
 changes across Shields/element-picker and Speedreader code, among other files.
+The current TV branch (`c8a6c0d`) is 567 commits ahead and 2,090 commits behind
+that official tag, from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`.
+A clean assessment branch `upstream/v1.101.68-assessment` has been created at
+`c8a6c0d`; no upstream merge or version-pin change has been made.
 
 The Chrome/Chromium 159 stable update on 17 December lists 16 security fixes,
 including critical `CVE-2026-155242` (FileAPI use-after-free) and high
