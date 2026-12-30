@@ -6,37 +6,35 @@
 
 Keep the modern Brave/Chromium source line and target Android 10 (API 29). Android 9 (API 28) is not supported. Do not downgrade Chromium to regain Android 9 compatibility.
 
+Chromium 139 was the first Android release requiring API 29; Chromium 138 was the last supporting Android 8/9. The pinned Chromium 155 is well beyond that transition. This supports the API 29 product decision, but it does not prove that this downstream Brave TV source builds or runs correctly on API 29.
+
+References:
+- [Chromium announcement: Android 8/9 support ended after Chrome 138](https://groups.google.com/a/chromium.org/g/chromium-dev/c/vEZz0721rUY/m/pUIgqXxNBQAJ)
+- [Chrome support announcement](https://support.google.com/chrome/blog/352616098/sunsetting-chrome-support-for-android-8-0-oreo-and-android-9-0-pie)
+- [Chromium Android build instructions](https://chromium.googlesource.com/chromium/src/+/main/docs/android_build_instructions.md) (current public APK target documents minSdkVersion 29).
+
 ## Exact source under review — 30 December 2026
 
 - Brave: `v1.97.59`
 - Brave Core ancestry anchor: `c7357bfd2a76c2467ba1ae62593a81ae92c05205`
 - Chromium: `155.0.8059.85`
-- TV source fork commit pinned by the parent: `3f6aed405d88b0813499e47e01000daaa60753d2`
+- TV source commit: `668aee89a25084f703cfa54df302686fc933b463` (`tv-development`)
 - Lock file: [`upstream.json`](../upstream.json)
+- Parent source pointer: `brave/` submodule gitlink must match the source commit above.
 
-The parent Android workflow passes `default_min_sdk_version=29` and
-`android_ndk_api_level=29` for ARM32, ARM64 and x86-64. It checks generated
-GN arguments and the merged APK manifest. These are guardrails, not proof that
-the pinned source compiles or that every runtime path works on API 29.
+## Static findings
 
-## Risk review
-
-| Area | Current evidence | Remaining risk |
-| --- | --- | --- |
-| Chromium baseline | Pinned Chromium 155 source; API 29 is the chosen floor | Exact source build and manifest not yet verified |
-| Java / manifest minimum | Build workflow sets GN minimum to 29 and checks merged APK badging | No current-pin APK exists |
-| Native API floor | Build workflow sets NDK API level 29 | Native libraries and transitive prebuilts still need ELF/API inspection |
-| TV UI / launcher | Material 3 TV Compose and version-qualified adaptive icons pass hosted resource validation | Runtime rendering, focus and Back behavior on Android 10 remain untested |
-| Android framework calls | TV code uses Android framework, Compose and Chromium integrations | Static review cannot prove all newer APIs are guarded at runtime |
-| Media / DRM / HDR | Browser engine and device media stack are retained | Codec, DRM, HDR, audio passthrough and 4K capability are device-specific and unverified |
-| ABIs | Workflow has ARM32, ARM64 and x86-64 variants | No current-pin artifact for any ABI |
-
-The adaptive launcher icon is versioned deliberately: `drawable-television-v26`
-contains only background and foreground layers, while the optional monochrome
-layer is supplied separately in `drawable-television-v33`. Android documents
-monochrome adaptive-icon support from API 33; the base two-layer adaptive icon
-is available from API 26. The source workflow checks and compiles both resource
-variants independently. See the [Android API reference](https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable).
+| Area | Finding | Status |
+|---|---|---|
+| Chromium OS floor | Chromium 139+ requires Android 10/API 29; pinned Chromium 155 is on the supported side of that boundary. | Supported upstream baseline |
+| GN configuration | Android workflow sets `default_min_sdk_version=29` and `android_ndk_api_level=29` for ARM32, ARM64 and x86-64, then checks generated GN args and APK badging. | Configured; output unverified |
+| TV launcher | TV activity alias declares MAIN + LEANBACK_LAUNCHER, explicit exported value, app label and TV banner. | Static source contract passes |
+| Adaptive icon | Base background/foreground adaptive icon is in `drawable-television-v26`; optional monochrome layer is separately qualified for API 33. API 29 uses the two-layer icon and must not require monochrome. | Resource compile passes; API 29 runtime unverified |
+| Foreground services | Manifest fragment declares `dataSync` and `mediaPlayback` foreground service types, available from API 29. Android 10 service-start/background restrictions still need runtime validation. | Static review only |
+| AndroidX TV / Compose | TV presentation uses AndroidX TV Material 3 and Compose. Compiled bytecode, transitive AndroidX minimums and runtime API guards are not proven by XML/aapt2 validation. | Build/runtime verification required |
+| Android manifest merge | Source manifest is a Chromium/Brave fragment. Only merged APK can prove final minSdk, exported component state and permission/service merge. | Not verified |
+| Native API floor | NDK API level is configured at 29, but generated native libraries have not been inspected. | Not verified |
+| Package identity | Independent application ID and release signing identity are not finalized. | Release blocker |
 
 ## Main compatibility risks
 
@@ -52,17 +50,22 @@ variants independently. See the [Android API reference](https://developer.androi
    paths for APIs introduced after 29. Confirm runtime guards are correct and
    no class initialization or verifier path references newer APIs
    unconditionally.
-4. **Media and codecs.** Hardware decode, HDR, audio passthrough and DRM depend
+4. **Foreground-service behavior.** The manifest's service-type attributes
+   are compatible with API 29, but service start timing, background restrictions,
+   notification channels and lifecycle behavior need API 29 runtime checks.
+5. **Media and codecs.** Hardware decode, HDR, audio passthrough and DRM depend
    on Android, vendor codecs and connected display/receiver. API 29 alone
    guarantees none of these.
-5. **Architecture and vendor firmware.** ARM32, ARM64 and x86-64 builds must be
+6. **Architecture and vendor firmware.** ARM32, ARM64 and x86-64 builds must be
    checked independently. Some Android TV boxes report 32-bit userspace even
    on 64-bit-capable hardware.
-6. **TV input and focus.** API compatibility does not guarantee OEM remote
+7. **TV input and focus.** API compatibility does not guarantee OEM remote
    behavior. Verify D-pad, OK, Back, keyboard/IME, pointer mode, focus recovery
    and HDMI-CEC interactions on real devices.
 
 ## Required proof before calling API 29 supported
+
+For each ABI (ARM32, ARM64 and x86-64):
 
 - Full build succeeds from the exact pinned source with blocking Android
   analysis enabled.
@@ -77,11 +80,19 @@ variants independently. See the [Android API reference](https://developer.androi
 - No unguarded post-29 API usage is reported by blocking analysis or runtime
   smoke tests.
 
+The source-only TV workflow is useful but is not a substitute: it runs the
+production remote-input policy tests, validates selected XML/branding contracts
+and compiles TV vectors with aapt2. It does not compile Kotlin/Java against the
+full Chromium graph or execute the app.
+
 A build failure caused by API 29 must be investigated at the exact source call
 or dependency. Do not paper over it by changing only the manifest or silently
 raising the floor to API 30. If a genuine incompatibility requires API 30,
 stop and review the product decision before changing the declared target.
 
-The first-generation Xiaomi Mi Box S (MDZ-22-AB) must report Android TV 10 or
-newer to be in scope. A unit still on Android TV 9 is unsupported by this
-modern-engine target; no unofficial firmware assumption is part of the plan.
+The Pixel 8 is an ARM64 test target, but its newer Android version does not prove
+API 29 compatibility. The Xiaomi Mi Box S (1st generation, MDZ-22-AB) must report
+Android TV 10 or newer to be in scope. A unit still on Android TV 9 is
+unsupported by this modern-engine target; no unofficial firmware assumption is
+part of the plan. Select the APK based on the device's reported Android ABI,
+not CPU marketing.
