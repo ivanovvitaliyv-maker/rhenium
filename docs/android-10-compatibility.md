@@ -11,7 +11,7 @@ engine. This is a target decision, **not yet a verified compatibility claim**.
 - Brave: `v1.97.59`
 - Brave source commit: `c7357bfd2a76c2467ba1ae62593a81ae92c05205`
 - Chromium: `155.0.8059.85`
-- TV source fork commit currently pinned by the parent: `b17d60a942e62ec17a6199cf511e0f93a0b999b1`
+- TV source fork commit currently pinned by the parent: `668aee89a25084f703cfa54df302686fc933b463`
 - Lock file: [`upstream.json`](../upstream.json)
 
 The parent Android workflow explicitly supplies both
