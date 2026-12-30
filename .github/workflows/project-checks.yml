@@ -46,8 +46,6 @@ jobs:
             /android/java/res/values-television \
             /android/java/res/drawable-television-v26 \
             /android/java/res/drawable-television-v33 \
-            /android/java/res/drawable-television-v33 \
-            /android/java/res/drawable-television-v33 \
             /android/java/brave-res/drawable/brave_tv_banner.xml \
             /android/java/brave-res/drawable/brave_tv_icon.xml \
             /android/java/brave-res/drawable/brave_tv_logo.xml \
