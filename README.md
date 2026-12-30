@@ -55,8 +55,7 @@ The menu also exposes **Jump between elements** and **Browse page**.
 ## Current development status
 
 Brave TV is an active development fork, not a published browser release. **There
-is no installable Brave TV APK yet.** Do not use the upstream Rhenium APK links
-or assume an upstream Rhenium installation is this project.
+is no installable Brave TV APK yet.** Upstream Rhenium is a separate project; its APKs are not Brave TV builds.
 
 The current source pin is Brave **1.97.59** with Chromium **155.0.8059.85**.
 The intended minimum is Android 10 (API 29); Android 9 (API 28) is not a target
