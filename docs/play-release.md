@@ -1,3 +1,5 @@
+> **Historical archive:** This document records the former Rhenium Google Play release work. It does not describe the current Brave TV product, package, signing identity, privacy policy or release process. Do not reuse its credentials, package IDs, support contacts or Play actions for Brave TV.
+
 # Google Play release preparation
 
 ## Published prerelease — 0.1.1
