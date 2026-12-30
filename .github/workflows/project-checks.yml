@@ -54,9 +54,6 @@ jobs:
             /android/javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java \
             /android/javatests/org/chromium/chrome/browser/tv/TvStartupTest.java \
             /android/java/org/chromium/chrome/browser/tv/TvBrowserControls.java \
-            /android/java/org/chromium/chrome/browser/tv/presentation/TvPresentation.kt \
-            /android/javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java \
-            /android/javatests/org/chromium/chrome/browser/tv/TvStartupTest.java \
             /tools/tv-tests/TvRemoteInputContractTest.java \
             /android/java/org/chromium/chrome/browser/tv/TvRemoteInput.java \
             /android/java/org/chromium/chrome/browser/tv/TvRemoteSession.java \
