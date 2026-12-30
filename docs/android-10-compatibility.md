@@ -11,7 +11,7 @@ Keep the modern Brave/Chromium source line and target Android 10 (API 29). Andro
 - Brave: `v1.97.59`
 - Brave Core ancestry anchor: `c7357bfd2a76c2467ba1ae62593a81ae92c05205`
 - Chromium: `155.0.8059.85`
-- TV source fork commit pinned by the parent: `b17d60a942e62ec17a6199cf511e0f93a0b999b1`
+- TV source fork commit pinned by the parent: `668aee89a25084f703cfa54df302686fc933b463`
 - Lock file: [`upstream.json`](../upstream.json)
 
 The parent Android workflow passes `default_min_sdk_version=29` and
