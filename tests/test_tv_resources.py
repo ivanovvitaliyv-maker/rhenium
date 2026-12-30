@@ -44,10 +44,17 @@ class TvResourceContractTests(unittest.TestCase):
         assert launcher is not None
         self.assertEqual((launcher.text or "").strip(), "@drawable/brave_tv_icon")
 
+        # API 26-32 must not reference the API 33-only monochrome layer.
         adaptive = ET.parse(TV / "res/drawable-television-v26/ic_launcher.xml").getroot()
         self.assertIsNotNone(adaptive.find("background"))
         self.assertIsNotNone(adaptive.find("foreground"))
-        self.assertIsNotNone(adaptive.find("monochrome"))
+        self.assertIsNone(adaptive.find("monochrome"))
+
+        # Android 13+ receives the optional themed-icon monochrome layer.
+        modern_adaptive = ET.parse(TV / "res/drawable-television-v33/ic_launcher.xml").getroot()
+        self.assertIsNotNone(modern_adaptive.find("background"))
+        self.assertIsNotNone(modern_adaptive.find("foreground"))
+        self.assertIsNotNone(modern_adaptive.find("monochrome"))
 
     def test_tv_banner_keeps_the_16_by_9_contract(self) -> None:
         banner = ET.parse(TV / "brave-res/drawable/brave_tv_banner.xml").getroot()
