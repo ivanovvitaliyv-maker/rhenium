@@ -107,5 +107,27 @@ class TvResourceContractTests(unittest.TestCase):
         self.assertEqual(lock["chromium"], "155.0.8059.85")
 
 
+    def test_remote_focus_regressions_remain_in_source(self) -> None:
+        presentation = (TV / "org/chromium/chrome/browser/tv/presentation/TvPresentation.kt").read_text()
+        for token in ("FocusRequester", "focusRequester", "focusProperties",
+                      "ViewCompositionStrategy.DisposeOnDetachedFromWindowOrReleasedFromPool"):
+            self.assertIn(token, presentation)
+
+        navigation = (TV / "javatests/org/chromium/chrome/browser/tv/TvPresentationTest.java").read_text()
+        for token in ("narrowHomeShortcutsKeepFocusAndCallbacks",
+                      "narrowControlsUpdateAndBackRetainInvokerFocus",
+                      "menuIconsAndLongLabelsKeepUniformTargets",
+                      "longPanelTitleKeepsConservativeActionsReachable",
+                      "braveTvLauncherMarkScalesWithSystemIconBounds",
+                      "pressDPadUp", "pressDPadRight", "pressDPadDown",
+                      "pressDPadLeft", "pressDPadCenter", "pressBack"):
+            self.assertIn(token, navigation)
+
+        startup = (TV / "javatests/org/chromium/chrome/browser/tv/TvStartupTest.java").read_text()
+        self.assertIn("homeLaunchNeverPaintsMobileToolbar", startup)
+        self.assertIn("assertFalse(", startup)
+        self.assertIn("exposed.get()", startup)
+
+
 if __name__ == "__main__":
     unittest.main()
