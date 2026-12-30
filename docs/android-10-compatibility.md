@@ -26,10 +26,17 @@ the pinned source compiles or that every runtime path works on API 29.
 | Chromium baseline | Pinned Chromium 155 source; API 29 is the chosen floor | Exact source build and manifest not yet verified |
 | Java / manifest minimum | Build workflow sets GN minimum to 29 and checks merged APK badging | No current-pin APK exists |
 | Native API floor | Build workflow sets NDK API level 29 | Native libraries and transitive prebuilts still need ELF/API inspection |
-| TV UI | Material 3 TV Compose source and Android vector resources pass hosted source validation | Runtime rendering, focus and Back behavior on Android 10 remain untested |
+| TV UI / launcher | Material 3 TV Compose and version-qualified adaptive icons pass hosted resource validation | Runtime rendering, focus and Back behavior on Android 10 remain untested |
 | Android framework calls | TV code uses Android framework, Compose and Chromium integrations | Static review cannot prove all newer APIs are guarded at runtime |
 | Media / DRM / HDR | Browser engine and device media stack are retained | Codec, DRM, HDR, audio passthrough and 4K capability are device-specific and unverified |
 | ABIs | Workflow has ARM32, ARM64 and x86-64 variants | No current-pin artifact for any ABI |
+
+The adaptive launcher icon is versioned deliberately: `drawable-television-v26`
+contains only background and foreground layers, while the optional monochrome
+layer is supplied separately in `drawable-television-v33`. Android documents
+monochrome adaptive-icon support from API 33; the base two-layer adaptive icon
+is available from API 26. The source workflow checks and compiles both resource
+variants independently. See the [Android API reference](https://developer.android.com/reference/android/graphics/drawable/AdaptiveIconDrawable).
 
 ## Main compatibility risks
 
