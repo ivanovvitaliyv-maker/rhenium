@@ -6,7 +6,7 @@
   <p>
     <a href="#features">Features</a> ·
     <a href="#remote-controls">Remote controls</a> ·
-    <a href="#get-started">Get started</a> ·
+    <a href="#current-development-status">Current status</a> ·
     <a href="#development">Development</a> ·
     <a href="#license-and-credits">License</a>
   </p>
