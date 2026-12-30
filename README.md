@@ -71,7 +71,8 @@ distribution are still to be finalized independently of official Brave.
 Follow [development and build status](docs/build.md), the
 [TV-native checklist](docs/tv-native-checklist.md) and the
 [Android 10 compatibility review](docs/android-10-compatibility.md) ·
-[upstream security-update process](docs/upstream-security-updates.md).
+[upstream security-update process](docs/upstream-security-updates.md) ·
+[Brave 1.101.68 assessment](docs/upstream-v1.101.68-assessment.md).
 
 ### Connect your phone
 
