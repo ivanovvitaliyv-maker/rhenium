@@ -6,7 +6,7 @@
 
 - Parent project: `ivanovvitaliyv-maker/rhenium`.
 - Owned Brave source fork: `ivanovvitaliyv-maker/brave-tv-core`, branch `tv-development`.
-- Current parent `brave/` submodule gitlink: `668aee89a25084f703cfa54df302686fc933b463`.
+- Current parent `brave/` submodule gitlink: `3f6aed405d88b0813499e47e01000daaa60753d2`.
 - Current source lock: Brave `v1.97.59`, Brave Core commit `c7357bfd2a76c2467ba1ae62593a81ae92c05205`, Chromium `155.0.8059.85`.
 - The source package reports Brave `1.97.59` and Chromium `155.0.8059.85`; these match `upstream.json`.
 - Intended Android floor: API 29 / Android 10. Android 9 / API 28 is deliberately excluded to retain the modern Chromium line.
