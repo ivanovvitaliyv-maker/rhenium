@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/brave-tv-icon.svg" width="112" height="112" alt="Rhenium Mint Orbit logo">
+  <img src="assets/brave-tv-icon.svg" width="112" height="112" alt="Brave TV provisional browser icon">
   <h1>Brave TV (provisional)</h1>
   <p><strong>A simple browser with ad blocking and private browsing.</strong></p>
   <p>Built for Android TV and Google TV. Powered by Brave and Chromium.</p>
@@ -190,5 +190,7 @@ Existing upstream and third-party materials retain their own licenses and notice
 see [NOTICE.md](NOTICE.md) for scope and attribution.
 
 Brave TV is an independent project built on [Brave](https://github.com/brave/brave-core)
-and [Chromium](https://www.chromium.org/). Thanks to their open-source contributors.
-The Mint Orbit logo and editable artwork are in [`assets/`](assets/rhenium-artwork.md).
+and [Chromium](https://www.chromium.org/). It is not an official Brave release; the
+product name and branding remain provisional pending trademark review. Thanks to
+their open-source contributors.
+The editable Brave TV icon and banner masters are in [`assets/`](assets/); design tokens and native resource guidance are documented in the [Brave TV visual system](docs/brave-tv-design-system.md).
