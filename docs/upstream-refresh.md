@@ -29,6 +29,8 @@ Official references:
 
 The 30 December comparison against Brave Core `v1.101.68` reports a diverged history from common ancestor `34a4ddf56c9f1b909ff96d180a2e013d473f2d9a`: the current TV branch is 567 commits ahead and 2,090 commits behind the official stable tag. The official `v1.101.68` tag signature verifies as valid. This is a large integration, not a routine version bump. The initial GitHub compare response exposes up to 300 changed paths per side; at least 124 paths overlap in that returned window, including `DEPS`, top-level and Android GN files, `android/java/AndroidManifest.xml`, `BraveActivity.java`, tab-management, bookmark, New Tab Page and preference code. This is an initial risk inventory, not a complete merge-conflict list; generate a full tree-to-tree diff on a full checkout before resolving the refresh. A separate assessment branch `upstream/v1.101.68-assessment` has been created at the current TV source commit; it is an untouched rollback-safe starting point, not an upstream merge. Recompute the comparison if either branch moves before the refresh begins.
 
+See the [candidate-specific Brave 1.101.68 assessment](upstream-v1.101.68-assessment.md) for verified tag signatures, source divergence, overlapping Android paths and the candidate's newer Node/pnpm requirements.
+
 ## Security-update policy
 
 1. Check Brave stable releases and Android release notes at least weekly. Check Chromium security announcements at the same time.
