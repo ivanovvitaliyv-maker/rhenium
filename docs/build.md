@@ -3,7 +3,7 @@
 ## Current status
 
 The current parent-project source pin is Brave TV source commit
-`b17d60a942e62ec17a6199cf511e0f93a0b999b1` on `tv-development`.
+`5df57891c54e72f269a32761cd1ae6227663da58` on `tv-development`.
 Its source lock is Brave `v1.97.59`, commit
 `c7357bfd2a76c2467ba1ae62593a81ae92c05205`, with Chromium
 `155.0.8059.85`. The authoritative values are in
@@ -28,7 +28,7 @@ in [`engineering-plan.md`](engineering-plan.md).
 ## Current source pin and rebuild gate
 
 The current parent-project `brave/` gitlink is
-`b17d60a942e62ec17a6199cf511e0f93a0b999b1` on the owned
+`5df57891c54e72f269a32761cd1ae6227663da58` on the owned
 `tv-development` branch. It matches the Brave `v1.97.59` commit
 `c7357bfd2a76c2467ba1ae62593a81ae92c05205` and Chromium
 `155.0.8059.85` recorded in `upstream.json`.
