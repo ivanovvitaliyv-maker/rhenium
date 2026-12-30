@@ -3,7 +3,7 @@
 ## Current status
 
 The current parent-project source pin is Brave TV source commit
-`5df57891c54e72f269a32761cd1ae6227663da58` on `tv-development`.
+`668aee89a25084f703cfa54df302686fc933b463` on `tv-development`.
 Its source lock is Brave `v1.97.59`, commit
 `c7357bfd2a76c2467ba1ae62593a81ae92c05205`, with Chromium
 `155.0.8059.85`. The authoritative values are in
@@ -18,7 +18,7 @@ all three ABI outputs, and device compatibility remain unverified.
 
 The earlier 2026 build and emulator artifacts described in this document are
 historical evidence for older source revisions. They are not evidence that the
-current `b17d60a` source builds or runs. Preserve them for comparison; do not
+current source pin builds or runs. Preserve them for comparison; do not
 reuse their APKs as current Brave TV releases.
 
 Source pins live in [`upstream.json`](../upstream.json); Nixpkgs and host-tool
@@ -28,7 +28,7 @@ in [`engineering-plan.md`](engineering-plan.md).
 ## Current source pin and rebuild gate
 
 The current parent-project `brave/` gitlink is
-`5df57891c54e72f269a32761cd1ae6227663da58` on the owned
+`668aee89a25084f703cfa54df302686fc933b463` on the owned
 `tv-development` branch. It matches the Brave `v1.97.59` commit
 `c7357bfd2a76c2467ba1ae62593a81ae92c05205` and Chromium
 `155.0.8059.85` recorded in `upstream.json`.
